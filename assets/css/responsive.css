@@ -1,17 +1,274 @@
 /* ==============================================================================
    TECHSTORE - RESPONSIVE & PRINT STYLESHEET
-   Penyesuaian untuk Smartphone, Tablet, Desktop & Format Cetak Struk/Invoice
+   Marketplace-Grade Responsive Design (Smartphone, Tablet, Desktop & Print)
    ============================================================================== */
 
+/* Global Overflow Guard */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+.min-w-0 {
+  min-width: 0 !important;
+}
+
+@media (min-width: 576px) {
+  .border-sm-0 {
+    border: 0 !important;
+  }
+}
+
+/* Desktop Utility Helpers */
+@media (min-width: 992px) {
+  .w-lg-auto {
+    width: auto !important;
+  }
+  .border-lg-0 {
+    border: 0 !important;
+  }
+}
+
+/* ==============================================================================
+   MARKETPLACE HEADER SEARCH BAR
+   ============================================================================== */
+.navbar-search-form {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+.navbar-search-form .form-control {
+  background-color: var(--soft-white);
+  border: 1.5px solid var(--light-blue);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 3.1rem 0.5rem 1.05rem;
+  font-size: 0.88rem;
+  transition: all var(--trans-fast);
+}
+
+.navbar-search-form .form-control:focus {
+  background-color: #ffffff;
+  border-color: var(--electric-blue);
+  box-shadow: 0 0 0 3px var(--electric-blue-glow);
+}
+
+.navbar-search-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--electric-blue);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--trans-fast), transform var(--trans-fast);
+}
+
+.navbar-search-btn:hover {
+  background-color: var(--electric-blue-hover);
+  transform: translateY(-50%) scale(1.04);
+}
+
+/* Mobile Header Search Bar Strip */
+.mobile-search-bar-wrap {
+  background-color: #ffffff;
+  border-top: 1px solid rgba(220, 230, 245, 0.7);
+  padding: 0.55rem 0 0.65rem 0;
+}
+
+.mobile-search-bar-wrap .navbar-search-form {
+  max-width: 100%;
+  flex: 1 1 100%;
+}
+
+/* ==============================================================================
+   MOBILE BOTTOM NAVIGATION BAR (SMARTPHONE MARKETPLACE UX)
+   ============================================================================== */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1035;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--light-blue);
+  box-shadow: 0 -4px 20px rgba(23, 36, 58, 0.08);
+  padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom, 0px)) 0.25rem;
+  display: none;
+}
+
+.mobile-bottom-nav-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.25rem;
+  color: #64748B;
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 10px;
+  position: relative;
+  min-height: 48px;
+  transition: color var(--trans-fast), background-color var(--trans-fast);
+}
+
+.mobile-bottom-nav-item i {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.mobile-bottom-nav-item:hover,
+.mobile-bottom-nav-item.active {
+  color: var(--electric-blue);
+}
+
+.mobile-bottom-nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background-color: var(--electric-blue);
+}
+
+.mobile-bottom-badge {
+  position: absolute;
+  top: 2px;
+  right: calc(50% - 18px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 0.65rem;
+  line-height: 18px;
+  border-radius: 999px;
+  background-color: #EF4444;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ==============================================================================
+   HORIZONTAL SCROLL UTILITIES (CATEGORIES & PILLS ON MOBILE)
+   ============================================================================== */
+.mobile-scroll-row {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mobile-scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Promo Banner Strip */
+.promo-strip-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--light-blue);
+  background: linear-gradient(135deg, #17243A 0%, #263449 100%);
+  color: #ffffff;
+  padding: 1.25rem 1.5rem;
+  transition: transform var(--trans-normal), box-shadow var(--trans-normal);
+}
+
+.promo-strip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.promo-strip-card.promo-electric {
+  background: linear-gradient(135deg, #3478F6 0%, #1d5cd6 100%);
+  border-color: rgba(52, 120, 246, 0.3);
+}
+
+.promo-strip-card.promo-teal {
+  background: linear-gradient(135deg, #18A999 0%, #117d71 100%);
+  border-color: rgba(24, 169, 153, 0.3);
+}
+
+/* Section Header Styling */
+.section-header-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-header-bar h2,
+.section-header-bar h3 {
+  margin-bottom: 0;
+}
+
+/* Offcanvas Sidebar Fix (Always Visible Inside Bootstrap Offcanvas Drawer) */
+.offcanvas .sidebar {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-shadow: none !important;
+  border-right: none !important;
+}
+
+/* ==============================================================================
+   TABLET & BELOW (max-width: 991.98px)
+   ============================================================================== */
 @media (max-width: 991.98px) {
-  .sidebar {
-    transform: translateX(-100%);
-    width: 270px;
+  /* Show Bottom Nav on Storefront Pages */
+  .mobile-bottom-nav {
+    display: block;
   }
 
-  .sidebar.show {
-    transform: translateX(0);
-    box-shadow: 10px 0 25px rgba(32, 43, 60, 0.3);
+  body.has-bottom-nav {
+    padding-bottom: 68px;
+  }
+
+  .navbar-tech {
+    padding: 0.6rem 0 0 0 !important;
+  }
+
+  .navbar-brand-logo img {
+    height: 32px;
+  }
+
+  .navbar-tech .navbar-collapse {
+    background-color: #ffffff;
+    border-top: 1px solid var(--light-blue);
+    margin-top: 0.5rem;
+    padding: 0.75rem 0 0.5rem 0;
+  }
+
+  .navbar-tech .nav-link-tech {
+    padding: 0.65rem 0.75rem !important;
+  }
+
+  /* Dashboard Sidebar Drawer Support */
+  #sidebarContainer .sidebar {
+    transform: translateX(-100%);
+    width: 260px;
   }
 
   .dashboard-main {
@@ -24,50 +281,329 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(32, 43, 60, 0.5);
+    background-color: rgba(23, 36, 58, 0.5);
     z-index: 1025;
     backdrop-filter: blur(2px);
   }
 
   .dashboard-topbar {
-    padding: 0 1rem;
+    padding: 0.75rem 1rem !important;
+  }
+
+  .dashboard-topbar h4 {
+    font-size: 1.05rem;
   }
 
   .dashboard-content {
-    padding: 1.25rem 1rem;
+    padding: 1rem;
   }
 
   .stat-card {
-    padding: 1.15rem 1rem;
+    padding: 1rem;
   }
 
   .stat-value {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
   }
-}
 
-@media (max-width: 575.98px) {
+  /* Hero Adjustments on Tablet */
   .hero-tech {
-    padding: 3rem 0 2.5rem 0;
+    padding: 2.5rem 0 2.75rem 0;
   }
 
   .hero-tech h1 {
-    font-size: 1.85rem;
+    font-size: 2.15rem;
+  }
+
+  /* Catalog Filter Sticky Reset */
+  .catalog-filter-card {
+    position: static !important;
+  }
+
+  /* Checkout & Cart Summary Sticky Reset */
+  .sticky-top {
+    z-index: 5;
+  }
+
+  /* Horizontal scroll filter pills in dashboards */
+  .nav-pills.flex-wrap {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    scrollbar-width: none;
+    padding-bottom: 0.35rem !important;
+  }
+  .nav-pills.flex-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-pills.flex-wrap .nav-item {
+    flex: 0 0 auto;
+  }
+}
+
+/* ==============================================================================
+   TABLET SPECIFIC (768px to 991.98px)
+   ============================================================================== */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .product-card .img-wrapper {
+    height: 175px;
+  }
+
+  .product-card .product-title {
+    font-size: 0.9rem;
+  }
+
+  .product-card .price-tag {
+    font-size: 1.05rem;
+  }
+}
+
+/* ==============================================================================
+   SMARTPHONE OPTIMIZATION (max-width: 767.98px)
+   ============================================================================== */
+@media (max-width: 767.98px) {
+  /* Smooth Horizontal Scroll Categories on Mobile */
+  .category-grid-responsive {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    gap: 0.65rem;
+    padding-bottom: 0.5rem;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .category-grid-responsive > .col {
+    flex: 0 0 108px;
+    width: 108px;
+    max-width: 108px;
+    padding: 0 !important;
+    scroll-snap-align: start;
+  }
+
+  .category-grid-responsive .category-card {
+    padding: 0.8rem 0.5rem;
+    border-radius: 12px;
+    height: 100%;
+  }
+
+  .category-grid-responsive .category-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+  }
+
+  .category-grid-responsive h6 {
+    font-size: 0.74rem !important;
+    line-height: 1.2;
+  }
+
+  /* Dashboard Main Content Compact Padding */
+  main.p-4 {
+    padding: 1rem !important;
+  }
+
+  .card.p-4 {
+    padding: 1.15rem !important;
+  }
+
+  /* Tables Responsive Smooth Touch Scroll */
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+  }
+
+  .table th,
+  .table td {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding: 0.6rem 0.65rem;
+  }
+
+  /* Product Detail Page Mobile */
+  .product-detail-img-box {
+    padding: 1.25rem !important;
+  }
+
+  .product-detail-img-box img {
+    max-height: 240px !important;
+  }
+
+  .spec-table th {
+    width: 40% !important;
+  }
+
+  /* Footer Compact on Mobile */
+  .footer-tech {
+    padding: 2.5rem 0 1.5rem 0;
+  }
+}
+
+/* ==============================================================================
+   SMALL SMARTPHONE 2-COLUMN MARKETPLACE GRID (max-width: 575.98px)
+   ============================================================================== */
+@media (max-width: 575.98px) {
+  .container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .hero-tech {
+    padding: 1.75rem 0 2rem 0;
+  }
+
+  .hero-tech h1 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+
+  .hero-tech .lead {
+    font-size: 0.88rem !important;
+  }
+
+  .hero-badge {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.75rem !important;
+  }
+
+  .hero-cta-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem !important;
+  }
+
+  .hero-cta-group .btn {
+    padding: 0.6rem 0.65rem !important;
+    font-size: 0.8rem !important;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn-full-mobile {
+    grid-column: 1 / -1;
+  }
+
+  /* 2-Column Marketplace Product Cards on Phone */
+  .product-card {
+    border-radius: 12px;
+  }
+
+  .product-card .img-wrapper {
+    height: 138px;
+    padding: 0.55rem;
+  }
+
+  .product-card .img-wrapper img {
+    max-height: 118px;
+  }
+
+  .product-card .category-badge {
+    top: 6px;
+    left: 6px;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    max-width: calc(100% - 62px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .product-card .stock-badge {
+    top: 6px;
+    right: 6px;
+    font-size: 0.6rem;
+    padding: 2px 5px;
+  }
+
+  .product-card .card-body {
+    padding: 0.68rem !important;
+  }
+
+  .product-card .brand-name {
+    font-size: 0.66rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .product-card .product-title {
+    font-size: 0.8rem;
+    line-height: 1.3;
+    height: 34px;
+    margin-bottom: 0.35rem;
+  }
+
+  .product-card .rating-row {
+    font-size: 0.68rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .product-card .price-tag {
+    font-size: 0.92rem;
+  }
+
+  .product-card .price-strikethrough {
+    font-size: 0.68rem;
+  }
+
+  .product-card .card-actions {
+    gap: 0.35rem;
+    padding-top: 0.5rem;
+  }
+
+  .product-card .card-actions .btn-outline-electric {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.45rem;
+    min-height: 36px;
+  }
+
+  .product-card .btn-quick-add {
+    width: 38px;
+    min-width: 38px;
+    height: 36px;
+    font-size: 0.98rem;
+    border-radius: 8px;
+  }
+
+  /* Section Headings Compact */
+  .section-header-bar h2 {
+    font-size: 1.2rem;
   }
 
   .btn {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.85rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.84rem;
   }
 
   .table-custom {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 
   .stat-icon-box {
-    width: 42px;
-    height: 42px;
-    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
+  }
+
+  /* Toast positioned neatly above bottom nav on smartphone */
+  .toast-container {
+    top: auto !important;
+    bottom: 72px !important;
+    left: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem !important;
+  }
+
+  .toast-container .toast {
+    width: 100%;
+  }
+
+  /* Invoice Card Mobile */
+  .invoice-card {
+    padding: 1.25rem !important;
+    margin: 12px auto !important;
   }
 }
 
@@ -79,11 +615,14 @@
     background-color: #ffffff !important;
     color: #000000 !important;
     font-size: 11pt;
+    padding-bottom: 0 !important;
   }
 
   .sidebar,
   .dashboard-topbar,
   .navbar-tech,
+  .mobile-bottom-nav,
+  .mobile-search-bar-wrap,
   .footer-tech,
   .no-print,
   .btn,

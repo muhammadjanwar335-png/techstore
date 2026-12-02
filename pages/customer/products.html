@@ -26,21 +26,21 @@
   <div id="navbarContainer"></div>
 
   <!-- Catalog Hero / Filter Header -->
-  <header class="bg-white border-bottom py-4 shadow-sm">
+  <header class="bg-white border-bottom py-3 py-md-4 shadow-sm">
     <div class="container">
       <div class="row align-items-center g-3">
         <div class="col-lg-6">
           <div class="d-inline-flex align-items-center gap-2 badge badge-electric px-3 py-1 rounded-pill mb-1">
-            <i class="bi bi-grid-fill"></i> 15 Kategori Pilihan
+            <i class="bi bi-grid-fill"></i> Kategori Lengkap
           </div>
-          <h2 class="fw-bold text-navy mb-1 font-heading">Katalog Aksesoris Komputer & Laptop</h2>
+          <h2 class="fw-bold text-navy mb-1 font-heading fs-4 fs-md-2">Katalog Aksesoris Komputer & Laptop</h2>
           <p class="text-secondary small mb-0">Temukan peripheral dan komponen resmi bergaransi distributor terbaik.</p>
         </div>
         <div class="col-lg-6">
           <div class="input-group">
             <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-secondary"></i></span>
             <input type="text" class="form-control border-start-0" id="searchKeyword" placeholder="Cari keyboard, mouse, headset, webcam, SSD, RAM...">
-            <button class="btn btn-electric px-4" type="button" onclick="applyFilters()">
+            <button class="btn btn-electric px-3 px-md-4" type="button" onclick="applyFilters()">
               <i class="bi bi-search me-1"></i> Cari
             </button>
           </div>
@@ -50,11 +50,30 @@
   </header>
 
   <!-- Main Container -->
-  <main class="container py-4 flex-grow-1">
-    <div class="row g-4">
-      <!-- Left Filters Sidebar -->
-      <div class="col-lg-3">
-        <div class="card border-0 shadow-sm rounded-4 bg-white p-3 mb-4 sticky-top" style="top: 90px; z-index: 10;">
+  <main class="container py-3 py-md-4 flex-grow-1">
+    <!-- Mobile & Tablet Horizontal Category Filter Strip -->
+    <div class="d-lg-none mb-3">
+      <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2 mobile-scroll-row" id="mobileCategoryPills">
+        <!-- Populated by JavaScript -->
+      </div>
+      <div class="d-flex align-items-center justify-content-between gap-2 mt-1">
+        <select class="form-select form-select-sm flex-grow-1" id="sortSelectMobile" onchange="syncSortAndFilter(this.value)">
+          <option value="featured">Urutkan: Terpopuler</option>
+          <option value="price_low">Harga: Termurah</option>
+          <option value="price_high">Harga: Termahal</option>
+          <option value="name_asc">Nama: A - Z</option>
+          <option value="stock_desc">Stok Terbanyak</option>
+        </select>
+        <button class="btn btn-outline-electric btn-sm flex-shrink-0" type="button" onclick="resetFilters()">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="row g-3 g-lg-4">
+      <!-- Left Filters Sidebar (Desktop Only) -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3 mb-4 sticky-top catalog-filter-card" style="top: 90px; z-index: 10;">
           <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h6 class="fw-bold text-navy mb-0 font-heading"><i class="bi bi-funnel-fill text-electric me-1"></i> Filter Kategori</h6>
             <button class="btn btn-link btn-sm text-electric p-0 text-decoration-none fw-semibold" onclick="resetFilters()">Reset</button>
@@ -66,7 +85,7 @@
 
           <div class="pt-2 border-top">
             <label class="form-label small fw-bold text-navy mb-1"><i class="bi bi-sort-down text-electric me-1"></i> Urutkan Hasil:</label>
-            <select class="form-select form-select-sm" id="sortSelect" onchange="applyFilters()">
+            <select class="form-select form-select-sm" id="sortSelect" onchange="syncSortAndFilter(this.value)">
               <option value="featured">Rekomendasi Terpopuler</option>
               <option value="price_low">Harga: Termurah ke Termahal</option>
               <option value="price_high">Harga: Termahal ke Termurah</option>
@@ -78,15 +97,15 @@
       </div>
 
       <!-- Right Products Grid -->
-      <div class="col-lg-9">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="col-12 col-lg-9">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div class="small text-secondary">
             Menampilkan <strong class="text-navy" id="productResultCount">0</strong> produk aksesoris
           </div>
           <div id="activeCategoryBadge"></div>
         </div>
 
-        <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-md-3" id="catalogProductsGrid">
+        <div class="row g-2 g-sm-3 row-cols-2 row-cols-md-3" id="catalogProductsGrid">
           <!-- Populated by JavaScript with 3D Tilt interaction -->
         </div>
 
@@ -122,9 +141,15 @@
       TechUI.renderNavbar('catalog');
       TechUI.renderFooter();
 
-      // Parse Query Params (e.g. ?category=CAT-001 or ?cat=Keyboard)
+      // Parse Query Params (e.g. ?category=CAT-001, ?cat=Keyboard, or ?q=keyword)
       const urlParams = new URLSearchParams(window.location.search);
       const catParam = urlParams.get('category') || urlParams.get('cat');
+      const queryParam = urlParams.get('q');
+
+      if (queryParam) {
+        const searchInput = document.getElementById('searchKeyword');
+        if (searchInput) searchInput.value = queryParam;
+      }
 
       renderCategories(catParam);
 
@@ -136,10 +161,19 @@
       applyFilters();
     });
 
+    function syncSortAndFilter(val) {
+      const desktopSort = document.getElementById('sortSelect');
+      const mobileSort = document.getElementById('sortSelectMobile');
+      if (desktopSort) desktopSort.value = val;
+      if (mobileSort) mobileSort.value = val;
+      applyFilters();
+    }
+
     function renderCategories(preselect) {
       const categories = TechStorage.getCategories();
       const products = TechStorage.getProducts();
       const list = document.getElementById('categoryFilterList');
+      const mobilePills = document.getElementById('mobileCategoryPills');
 
       if (preselect) {
         // Find if matches id or name
@@ -149,8 +183,14 @@
 
       let html = `
         <button type="button" class="list-group-item list-group-item-action border-0 px-2 py-2 rounded-2 d-flex justify-content-between align-items-center ${selectedCategoryId === 'ALL' ? 'active bg-electric text-white' : ''}" onclick="selectCategory('ALL')">
-          <span><i class="bi bi-grid-fill me-2"></i>Semua Kategori</span>
+          <span><i class="bi bi-grid-fill me-2"></i>Semua Produk</span>
           <span class="badge ${selectedCategoryId === 'ALL' ? 'bg-light text-navy' : 'bg-lightblue text-navy'}">${products.length}</span>
+        </button>
+      `;
+
+      let mobileHtml = `
+        <button type="button" class="btn btn-sm flex-shrink-0 rounded-pill px-3 ${selectedCategoryId === 'ALL' ? 'btn-electric text-white' : 'btn-outline-secondary bg-white'}" onclick="selectCategory('ALL')">
+          Semua (${products.length})
         </button>
       `;
 
@@ -163,9 +203,15 @@
             <span class="badge ${isActive ? 'bg-light text-navy' : 'bg-lightblue text-navy'}">${count}</span>
           </button>
         `;
+        mobileHtml += `
+          <button type="button" class="btn btn-sm flex-shrink-0 rounded-pill px-3 ${isActive ? 'btn-electric text-white' : 'btn-outline-secondary bg-white'}" onclick="selectCategory('${cat.id}')">
+            <i class="bi ${cat.icon || 'bi-box'} me-1"></i>${cat.name}
+          </button>
+        `;
       });
 
-      list.innerHTML = html;
+      if (list) list.innerHTML = html;
+      if (mobilePills) mobilePills.innerHTML = mobileHtml;
     }
 
     function selectCategory(catId) {
@@ -177,7 +223,10 @@
     function resetFilters() {
       selectedCategoryId = 'ALL';
       document.getElementById('searchKeyword').value = '';
-      document.getElementById('sortSelect').value = 'featured';
+      const desktopSort = document.getElementById('sortSelect');
+      const mobileSort = document.getElementById('sortSelectMobile');
+      if (desktopSort) desktopSort.value = 'featured';
+      if (mobileSort) mobileSort.value = 'featured';
       renderCategories();
       applyFilters();
     }
@@ -240,8 +289,8 @@
           return `
             <div class="col">
               <div class="product-card">
-                <div class="img-wrapper">
-                  <img src="${TechUI.resolveImagePath(prod.image)}" alt="${prod.name}" onerror="TechUI.handleImageError(this)">
+                <a href="../../product-detail.html?id=${prod.id}" class="img-wrapper text-decoration-none">
+                  <img src="${TechUI.resolveImagePath(prod.image)}" alt="${prod.name}" loading="lazy" onerror="TechUI.handleImageError(this)">
                   <span class="category-badge">
                     ${cat.name || 'Aksesoris'}
                   </span>
@@ -249,29 +298,26 @@
                     ? `<span class="badge bg-warning text-dark stock-badge">Sisa ${prod.stock}</span>` 
                     : isOutOfStock 
                     ? `<span class="badge bg-danger stock-badge">Habis</span>` 
-                    : `<span class="badge bg-white text-navy border stock-badge">Stok: ${prod.stock}</span>`}
-                </div>
+                    : `<span class="badge bg-white text-navy border stock-badge">Stok ${prod.stock}</span>`}
+                </a>
                 <div class="card-body">
-                  <div class="brand-name">${prod.brand || 'Original'}</div>
+                  <div class="brand-name text-truncate">${prod.brand || 'Original'}</div>
                   <h6 class="product-title" title="${prod.name}">
                     <a href="../../product-detail.html?id=${prod.id}">${prod.name}</a>
                   </h6>
-                  <div class="d-flex align-items-center gap-1 mb-2 small text-warning">
+                  <div class="d-flex align-items-center gap-1 mb-2 small text-warning rating-row">
                     <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-half"></i>
-                    <span class="text-secondary ms-1" style="font-size:0.75rem;">(${prod.soldCount || 15} terjual)</span>
+                    <span class="text-navy fw-semibold">4.9</span>
+                    <span class="text-secondary">&bull; ${prod.soldCount || 15} terjual</span>
                   </div>
-                  <div class="d-flex align-items-baseline justify-content-between mb-3">
+                  <div class="mb-2">
                     <div class="price-tag">${TechStorage.formatRupiah(prod.price)}</div>
                   </div>
                   <div class="card-actions">
                     <a href="../../product-detail.html?id=${prod.id}" class="btn btn-outline-electric btn-sm flex-fill">
-                      <i class="bi bi-eye"></i> Detail
+                      <i class="bi bi-eye d-none d-sm-inline"></i> Detail
                     </a>
-                    <button class="btn btn-quick-add" onclick="addToCartCatalog('${prod.id}')" ${isOutOfStock ? 'disabled' : ''} title="Tambah ke Keranjang">
+                    <button class="btn btn-quick-add" onclick="addToCartCatalog('${prod.id}')" ${isOutOfStock ? 'disabled' : ''} title="Tambah ke Keranjang" aria-label="Tambah ${prod.name} ke keranjang">
                       <i class="bi bi-cart-plus"></i>
                     </button>
                   </div>
@@ -287,11 +333,7 @@
       const res = TechStorage.addToCart(productId, 1);
       if (res.success) {
         TechUI.showToast('Produk berhasil ditambahkan ke keranjang!', 'success');
-        const badge = document.getElementById('navCartBadge');
-        if (badge) {
-          badge.textContent = TechStorage.getCartCount();
-          badge.classList.remove('d-none');
-        }
+        TechUI.updateCartBadges();
       } else {
         TechUI.showToast(res.message || 'Gagal menambahkan produk.', 'error');
       }

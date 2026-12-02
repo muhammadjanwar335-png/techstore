@@ -50,9 +50,9 @@ const TechAuth = {
     }
   },
 
-  login(identifier, password) {
+  login(identifier, password, expectedRole = null) {
     if (!identifier || !password) {
-      return { success: false, message: 'Username/Email dan Password wajib diisi.' };
+      return { success: false, message: 'Email atau Username dan Password wajib diisi.' };
     }
 
     const cleanId = identifier.trim().toLowerCase();
@@ -73,7 +73,7 @@ const TechAuth = {
       users = [
         { id: 'USR-ADMIN-01', username: 'admin', email: 'admin@techstore.com', password: 'admin123', role: 'admin', name: 'Super Administrator' },
         { id: 'USR-CUST-01', username: 'customer', email: 'customer@techstore.com', password: 'customer123', role: 'customer', name: 'Budi Santoso' },
-        { id: 'USR-SUPP-01', username: '  ', email: 'supplier@techstore.com', password: 'supplier123', role: 'supplier', name: 'Hendra Wijaya', companyName: 'PT Nusantara Peripheral Utama' }
+        { id: 'USR-SUPP-01', username: 'supplier', email: 'supplier@techstore.com', password: 'supplier123', role: 'supplier', name: 'Hendra Wijaya', companyName: 'PT Nusantara Peripheral Utama' }
       ];
       try {
         localStorage.setItem('techstore_users', JSON.stringify(users));
@@ -86,7 +86,17 @@ const TechAuth = {
     );
 
     if (!user) {
-      return { success: false, message: 'Email/Username atau Password tidak sesuai.' };
+      return { success: false, message: 'Email/Username atau Password tidak sesuai. Silakan periksa kembali.' };
+    }
+
+    if (expectedRole && user.role && user.role.toLowerCase() !== expectedRole.toLowerCase()) {
+      const roleLabels = { admin: 'Admin', customer: 'Customer', supplier: 'Supplier' };
+      const selectedLabel = roleLabels[expectedRole.toLowerCase()] || expectedRole;
+      const actualLabel = roleLabels[user.role.toLowerCase()] || user.role;
+      return {
+        success: false,
+        message: `Akun ini terdaftar sebagai ${actualLabel}, bukan ${selectedLabel}. Silakan pilih jenis akun ${actualLabel} untuk masuk.`
+      };
     }
 
     if (user.status && user.status === 'inactive') {
@@ -238,31 +248,6 @@ const TechAuth = {
     }
 
     return user;
-  },
-
-  /**
-   * Demo Helper: Quick fill or quick login for presentation
-   */
-  quickFillDemo(role) {
-    let email = '';
-    let pass = '';
-
-    if (role === 'admin') {
-      email = 'admin@techstore.com';
-      pass = 'admin123';
-    } else if (role === 'supplier') {
-      email = 'supplier@techstore.com';
-      pass = 'supplier123';
-    } else {
-      email = 'customer@techstore.com';
-      pass = 'customer123';
-    }
-
-    const emailInput = document.getElementById('loginIdentifier') || document.getElementById('email') || document.querySelector('input[type="email"], input[name="username"]');
-    const passInput = document.getElementById('loginPassword') || document.getElementById('password') || document.querySelector('input[type="password"]');
-
-    if (emailInput) emailInput.value = email;
-    if (passInput) passInput.value = pass;
   }
 };
 

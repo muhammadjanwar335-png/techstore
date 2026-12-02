@@ -55,21 +55,21 @@
 <body>
 
   <!-- Floating Control Bar -->
-  <div class="no-print py-3 bg-white border-bottom shadow-sm sticky-top mb-4">
-    <div class="container d-flex align-items-center justify-content-between">
+  <div class="no-print py-3 bg-white border-bottom shadow-sm sticky-top mb-3 mb-md-4">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div class="d-flex align-items-center gap-2">
         <a href="../index.html" class="btn btn-outline-electric btn-sm">
-          <i class="bi bi-house me-1"></i> Ke Beranda
+          <i class="bi bi-house me-1"></i> Beranda
         </a>
         <a href="javascript:history.back()" class="btn btn-light btn-sm text-secondary">
           <i class="bi bi-arrow-left me-1"></i> Kembali
         </a>
       </div>
-      <div class="d-flex gap-2">
+      <div class="d-flex flex-wrap gap-2">
         <a href="#" id="linkStrukPos" class="btn btn-outline-secondary btn-sm">
-          <i class="bi bi-receipt me-1"></i> Lihat Struk Thermal
+          <i class="bi bi-receipt me-1"></i> Struk Thermal
         </a>
-        <button class="btn btn-electric btn-sm px-4 fw-bold shadow-sm" onclick="window.print()">
+        <button class="btn btn-electric btn-sm px-3 px-md-4 fw-bold shadow-sm" onclick="window.print()">
           <i class="bi bi-printer-fill me-1"></i> Cetak Invoice A4
         </button>
       </div>
@@ -80,7 +80,7 @@
   <div class="container">
     <div class="invoice-card" id="invoiceArea">
       <!-- Invoice Header -->
-      <div class="d-flex justify-content-between align-items-start pb-4 border-bottom">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start gap-3 pb-4 border-bottom">
         <div>
           <img src="../assets/images/logo.svg" alt="TechStore Logo" height="42" onerror="this.src='https://placehold.co/180x45/202B3C/FFFFFF?text=TECHSTORE'" class="mb-2">
           <div class="text-secondary small">
@@ -89,7 +89,7 @@
             <div>Telepon: (021) 555-8900 &bull; Email: invoice@techstore.com</div>
           </div>
         </div>
-        <div class="text-end">
+        <div class="text-sm-end">
           <h3 class="fw-bold text-navy mb-1 tracking-wide">INVOICE</h3>
           <div class="fs-6 fw-bold text-navy mb-1" id="invCode">-</div>
           <div class="badge bg-success px-3 py-1" id="invStatusBadge">LUNAS</div>
@@ -97,14 +97,14 @@
       </div>
 
       <!-- Customer & Order Meta -->
-      <div class="row g-4 py-4 border-bottom small">
-        <div class="col-6">
+      <div class="row g-3 g-md-4 py-4 border-bottom small">
+        <div class="col-12 col-sm-6">
           <span class="text-secondary text-uppercase fw-semibold" style="font-size:0.75rem;">Ditagihkan Kepada:</span>
           <div class="fw-bold text-navy fs-6 mt-1" id="invCustomerName">-</div>
           <div class="text-secondary" id="invCustomerPhone">-</div>
           <div class="text-secondary mt-1" id="invCustomerAddress">-</div>
         </div>
-        <div class="col-6 text-end">
+        <div class="col-12 col-sm-6 text-sm-end">
           <div class="mb-1">
             <span class="text-secondary">Tanggal Terbit:</span>
             <strong class="text-navy ms-1" id="invDate">-</strong>
@@ -122,25 +122,27 @@
 
       <!-- Items Table -->
       <div class="py-4">
-        <table class="table table-bordered mb-0 small">
-          <thead class="bg-lightgray">
-            <tr>
-              <th style="width: 40px;" class="text-center">No</th>
-              <th>Deskripsi Aksesoris Komputer</th>
-              <th class="text-end" style="width: 130px;">Harga Satuan</th>
-              <th class="text-center" style="width: 60px;">Qty</th>
-              <th class="text-end" style="width: 140px;">Subtotal</th>
-            </tr>
-          </thead>
-          <tbody id="invItemsTbody">
-            <!-- Injected by JS -->
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0 small">
+            <thead class="bg-lightgray">
+              <tr>
+                <th style="width: 40px;" class="text-center">No</th>
+                <th>Deskripsi Aksesoris Komputer</th>
+                <th class="text-end" style="width: 130px;">Harga Satuan</th>
+                <th class="text-center" style="width: 60px;">Qty</th>
+                <th class="text-end" style="width: 140px;">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="invItemsTbody">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Totals & Signatures -->
       <div class="row g-4 pt-2">
-        <div class="col-7">
+        <div class="col-12 col-md-7 order-2 order-md-1">
           <div class="bg-lightgray p-3 rounded-3 small text-secondary">
             <div class="fw-bold text-navy mb-1">Catatan & Garansi:</div>
             <div>Seluruh aksesoris komputer dilindungi garansi distributor resmi 1-2 tahun. Simpan cetakan invoice ini sebagai bukti klaim garansi di service center resmi.</div>
@@ -163,7 +165,7 @@
           </div>
         </div>
 
-        <div class="col-5">
+        <div class="col-12 col-md-5 order-1 order-md-2">
           <table class="table table-sm table-borderless small mb-0">
             <tr>
               <td class="text-secondary">Subtotal Produk:</td>

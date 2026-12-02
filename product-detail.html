@@ -82,7 +82,7 @@
           Lihat Semua &rarr;
         </a>
       </div>
-      <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-md-4" id="relatedProductsGrid"></div>
+      <div class="row g-2 g-sm-3 g-md-4 row-cols-2 row-cols-md-4" id="relatedProductsGrid"></div>
     </div>
   </main>
 
@@ -139,19 +139,19 @@
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
           <div class="row g-0">
             <!-- Left: Interactive Product Image & Badges -->
-            <div class="col-lg-5 p-4 p-md-5 d-flex flex-column align-items-center justify-content-center text-center border-end bg-softwhite">
+            <div class="col-lg-5 p-3 p-md-5 d-flex flex-column align-items-center justify-content-center text-center border-bottom border-lg-0 bg-softwhite">
               <div class="product-detail-img-box w-100 interactive-tilt shadow-sm">
                 <img src="${TechUI.resolveImagePath(currentProduct.image)}" alt="${currentProduct.name}" class="img-fluid" onerror="TechUI.handleImageError(this)">
               </div>
-              <div class="d-flex flex-wrap gap-2 mt-4 justify-content-center">
-                <span class="badge badge-teal px-3 py-2"><i class="bi bi-patch-check-fill me-1"></i> Original 100%</span>
-                <span class="badge badge-electric px-3 py-2"><i class="bi bi-shield-check me-1"></i> Garansi Resmi</span>
-                <span class="badge bg-midnight px-3 py-2"><i class="bi bi-truck me-1"></i> Ready Stock</span>
+              <div class="d-flex flex-wrap gap-2 mt-3 mt-md-4 justify-content-center">
+                <span class="badge badge-teal px-2 px-md-3 py-2"><i class="bi bi-patch-check-fill me-1"></i> Original 100%</span>
+                <span class="badge badge-electric px-2 px-md-3 py-2"><i class="bi bi-shield-check me-1"></i> Garansi Resmi</span>
+                <span class="badge bg-midnight px-2 px-md-3 py-2"><i class="bi bi-truck me-1"></i> Ready Stock</span>
               </div>
             </div>
 
             <!-- Right: Details & Purchase Actions -->
-            <div class="col-lg-7 p-4 p-md-5 d-flex flex-column">
+            <div class="col-lg-7 p-3 p-md-5 d-flex flex-column">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="badge bg-lightblue text-navy border fw-bold px-3 py-2">${category.name}</span>
                 <span class="text-secondary small">Kode SKU: <strong class="text-navy">${currentProduct.id}</strong></span>
@@ -205,11 +205,11 @@
               </div>
 
               <!-- Action Buttons -->
-              <div class="d-flex flex-wrap gap-3 mt-auto pt-3 border-top">
-                <button class="btn btn-outline-electric flex-grow-1 py-2 fw-semibold" onclick="addToCartDetail()" ${isOutOfStock ? 'disabled' : ''}>
+              <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-3 mt-auto pt-3 border-top">
+                <button class="btn btn-outline-electric flex-grow-1 py-2 py-md-3 fw-semibold" onclick="addToCartDetail()" ${isOutOfStock ? 'disabled' : ''}>
                   <i class="bi bi-cart-plus me-1"></i> Tambah ke Keranjang
                 </button>
-                <button class="btn btn-electric text-white flex-grow-1 py-2 fw-semibold shadow-glow" onclick="buyNowDetail()" ${isOutOfStock ? 'disabled' : ''}>
+                <button class="btn btn-electric text-white flex-grow-1 py-2 py-md-3 fw-semibold shadow-glow" onclick="buyNowDetail()" ${isOutOfStock ? 'disabled' : ''}>
                   <i class="bi bi-lightning-charge-fill me-1"></i> Beli Sekarang
                 </button>
               </div>
@@ -270,11 +270,7 @@
       const res = TechStorage.addToCart(currentProduct.id, qty);
       if (res.success) {
         TechUI.showToast(`Berhasil menambahkan ${qty} unit ${currentProduct.name} ke keranjang!`, 'success');
-        const badge = document.getElementById('navCartBadge');
-        if (badge) {
-          badge.textContent = TechStorage.getCartCount();
-          badge.classList.remove('d-none');
-        }
+        TechUI.updateCartBadges();
       } else {
         TechUI.showToast(res.message || 'Gagal menambahkan produk.', 'error');
       }

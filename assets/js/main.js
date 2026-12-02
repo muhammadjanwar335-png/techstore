@@ -70,15 +70,139 @@ const TechUI = {
 
     container.appendChild(toastEl);
 
-    // Trigger cart bounce if adding to cart
-    if (message.toLowerCase().includes('keranjang') && typeof TechMotion !== 'undefined') {
-      TechMotion.triggerCartBounce();
+    // Trigger cart bounce & badge sync if adding/updating cart
+    if (message.toLowerCase().includes('keranjang')) {
+      if (typeof this.updateCartBadges === 'function') {
+        this.updateCartBadges();
+      }
+      if (typeof TechMotion !== 'undefined') {
+        TechMotion.triggerCartBounce();
+      }
     }
 
     setTimeout(() => {
       toastEl.classList.remove('show');
       setTimeout(() => toastEl.remove(), 300);
     }, 3500);
+  },
+
+  /**
+   * Sync all cart badges (Desktop Navbar, Mobile Topbar, Mobile Bottom Nav)
+   */
+  updateCartBadges() {
+    let count = 0;
+    try {
+      if (typeof TechStorage !== 'undefined' && typeof TechStorage.getCartCount === 'function') {
+        count = TechStorage.getCartCount() || 0;
+      }
+    } catch (e) {
+      count = 0;
+    }
+
+    ['navCartBadge', 'navCartBadgeMobile', 'mobileCartBadge'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = count > 99 ? '99+' : count;
+        if (count > 0) {
+          el.classList.remove('d-none');
+        } else {
+          el.classList.add('d-none');
+        }
+      }
+    });
+  },
+
+  /**
+   * Handle Marketplace Search from Navbar (Desktop & Mobile)
+   */
+  handleNavbarSearch(event, inputId) {
+    if (event) event.preventDefault();
+    const input = document.getElementById(inputId);
+    const keyword = input ? input.value.trim() : '';
+    const root = this.getRootPrefix();
+    const path = window.location.pathname.replace(/\\/g, '/');
+
+    if (path.includes('/pages/customer/products.html')) {
+      const catalogInput = document.getElementById('searchKeyword');
+      if (catalogInput) {
+        catalogInput.value = keyword;
+        if (typeof window.applyFilters === 'function') {
+          window.applyFilters();
+          const grid = document.getElementById('catalogProductsGrid');
+          if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      }
+    }
+
+    const query = keyword ? `?q=${encodeURIComponent(keyword)}` : '';
+    window.location.href = `${root}pages/customer/products.html${query}`;
+  },
+
+  /**
+   * Render Mobile Bottom Navigation Bar (Smartphone Marketplace UX)
+   */
+  renderMobileBottomNav(activePage = 'home') {
+    const root = this.getRootPrefix();
+    let user = null;
+    try {
+      user = TechAuth.getCurrentUser();
+    } catch (e) {
+      user = null;
+    }
+
+    let cartCount = 0;
+    try {
+      if (typeof TechStorage !== 'undefined' && typeof TechStorage.getCartCount === 'function') {
+        cartCount = TechStorage.getCartCount() || 0;
+      }
+    } catch (e) {
+      cartCount = 0;
+    }
+
+    const accountHref = user && user.role ? TechAuth.getRedirectUrl(user.role) : `${root}login.html`;
+    const accountLabel = user && user.role ? 'Akun' : 'Masuk';
+
+    let navEl = document.getElementById('mobileBottomNav');
+    if (!navEl) {
+      navEl = document.createElement('nav');
+      navEl.id = 'mobileBottomNav';
+      navEl.className = 'mobile-bottom-nav d-lg-none no-print';
+      navEl.setAttribute('aria-label', 'Navigasi Utama Smartphone');
+      document.body.appendChild(navEl);
+    }
+
+    document.body.classList.add('has-bottom-nav');
+
+    navEl.innerHTML = `
+      <ul class="mobile-bottom-nav-list">
+        <li>
+          <a href="${root}index.html" class="mobile-bottom-nav-item ${activePage === 'home' ? 'active' : ''}">
+            <i class="bi ${activePage === 'home' ? 'bi-house-door-fill' : 'bi-house-door'}"></i>
+            <span>Beranda</span>
+          </a>
+        </li>
+        <li>
+          <a href="${root}pages/customer/products.html" class="mobile-bottom-nav-item ${activePage === 'catalog' ? 'active' : ''}">
+            <i class="bi ${activePage === 'catalog' ? 'bi-grid-fill' : 'bi-grid'}"></i>
+            <span>Kategori</span>
+          </a>
+        </li>
+        <li>
+          <a href="${root}pages/customer/cart.html" class="mobile-bottom-nav-item ${activePage === 'cart' ? 'active' : ''}">
+            <i class="bi ${activePage === 'cart' ? 'bi-bag-check-fill' : 'bi-bag-check'}"></i>
+            <span>Keranjang</span>
+            <span id="mobileCartBadge" class="mobile-bottom-badge ${cartCount > 0 ? '' : 'd-none'}">${cartCount > 99 ? '99+' : cartCount}</span>
+          </a>
+        </li>
+        <li>
+          <a href="${accountHref}" class="mobile-bottom-nav-item ${activePage === 'account' ? 'active' : ''}">
+            <i class="bi ${user ? 'bi-person-circle' : 'bi-person'}"></i>
+            <span>${accountLabel}</span>
+          </a>
+        </li>
+      </ul>
+    `;
   },
 
   /**
@@ -106,29 +230,32 @@ const TechUI = {
     const navbarContainer = document.getElementById('navbarContainer');
     if (!navbarContainer) return;
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentQuery = (urlParams.get('q') || '').replace(/"/g, '&quot;');
+
     let userMenuHtml = '';
     if (user && user.role) {
       const dashboardLink = TechAuth.getRedirectUrl(user.role);
       const roleBadge = user.role === 'admin' 
         ? '<span class="badge bg-danger ms-1">Admin</span>' 
         : user.role === 'supplier' 
-        ? '<span class="badge bg-primary ms-1">Supplier</span>' 
-        : '<span class="badge bg-secondary ms-1">Customer</span>';
+        ? '<span class="badge bg-teal ms-1">Supplier</span>' 
+        : '<span class="badge bg-electric ms-1">Customer</span>';
 
       const displayName = user.name || user.username || user.companyName || 'User';
 
       userMenuHtml = `
         <div class="dropdown">
-          <button class="btn btn-midnight dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
-            <i class="bi bi-person-circle fs-5 text-teal"></i>
-            <span class="d-none d-md-inline fw-semibold">${displayName}</span>
+          <button class="btn btn-midnight btn-sm dropdown-toggle d-flex align-items-center gap-2 py-2 px-3" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle fs-6 text-teal"></i>
+            <span class="d-none d-xl-inline fw-semibold text-truncate" style="max-width: 110px;">${displayName}</span>
             ${roleBadge}
           </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3">
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 mt-2">
             <li class="dropdown-header text-navy">Login sebagai <strong>${user.role.toUpperCase()}</strong></li>
-            <li><a class="dropdown-item" href="${dashboardLink}"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</a></li>
+            <li><a class="dropdown-item" href="${dashboardLink}"><i class="bi bi-speedometer2 me-2 text-electric"></i>Dashboard</a></li>
             ${user.role === 'customer' ? `<li><a class="dropdown-item" href="${root}pages/customer/history.html"><i class="bi bi-clock-history me-2 text-warning"></i>Riwayat Pesanan</a></li>` : ''}
-            ${user.role === 'supplier' ? `<li><a class="dropdown-item" href="${root}pages/supplier/submissions.html"><i class="bi bi-box-seam me-2 text-info"></i>Penawaran Barang</a></li>` : ''}
+            ${user.role === 'supplier' ? `<li><a class="dropdown-item" href="${root}pages/supplier/submissions.html"><i class="bi bi-box-seam me-2 text-teal"></i>Penawaran Barang</a></li>` : ''}
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item text-danger fw-semibold" href="javascript:void(0)" onclick="TechAuth.logout()"><i class="bi bi-box-arrow-right me-2"></i>Keluar (Logout)</a></li>
           </ul>
@@ -144,18 +271,37 @@ const TechUI = {
     }
 
     navbarContainer.innerHTML = `
-      <nav class="navbar navbar-expand-lg navbar-tech sticky-top py-3">
-        <div class="container">
-          <a class="navbar-brand-logo text-decoration-none" href="${root}index.html">
-            <img src="${root}assets/images/logo.svg" alt="TechStore Logo" height="38" onerror="this.src='https://placehold.co/180x45/17243A/FFFFFF?text=TECHSTORE'">
-          </a>
+      <nav class="navbar navbar-expand-lg navbar-tech sticky-top py-lg-2">
+        <div class="container flex-wrap">
+          <div class="d-flex align-items-center justify-content-between w-100 w-lg-auto gap-2 pb-2 pb-lg-0">
+            <a class="navbar-brand-logo text-decoration-none flex-shrink-0" href="${root}index.html">
+              <img src="${root}assets/images/logo.svg" alt="TechStore Logo" height="36" onerror="this.src='https://placehold.co/180x45/17243A/FFFFFF?text=TECHSTORE'">
+            </a>
 
-          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+            <!-- Mobile Quick Actions (Cart + Menu) -->
+            <div class="d-flex d-lg-none align-items-center gap-2">
+              <a href="${root}pages/customer/cart.html" class="cart-nav-btn text-decoration-none" title="Keranjang Belanja" style="width: 38px; height: 38px;">
+                <i class="bi bi-bag-check fs-6 text-midnight"></i>
+                <span id="navCartBadgeMobile" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger ${cartCount > 0 ? '' : 'd-none'}" style="font-size: 0.65rem;">
+                  ${cartCount > 99 ? '99+' : cartCount}
+                </span>
+              </a>
+              <button class="navbar-toggler border border-lightblue rounded-3 px-2 py-1 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="Buka Menu Navigasi">
+                <i class="bi bi-list fs-4 text-midnight"></i>
+              </button>
+            </div>
+          </div>
 
-          <div class="collapse navbar-collapse" id="navMain">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <!-- Desktop Center Search Bar -->
+          <form class="navbar-search-form d-none d-lg-block mx-lg-3" onsubmit="TechUI.handleNavbarSearch(event, 'desktopNavSearchInput')" role="search">
+            <input type="search" class="form-control" id="desktopNavSearchInput" value="${currentQuery}" placeholder="Cari keyboard, mouse, headset, SSD, monitor..." aria-label="Cari produk aksesoris">
+            <button type="submit" class="navbar-search-btn" aria-label="Cari produk">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+
+          <div class="collapse navbar-collapse flex-grow-0" id="navMain">
+            <ul class="navbar-nav align-items-lg-center gap-lg-1 mb-2 mb-lg-0 me-lg-3">
               <li class="nav-item">
                 <a class="nav-link nav-link-tech ${activePage === 'home' ? 'active fw-bold' : ''}" href="${root}index.html">
                   <i class="bi bi-house-door me-1 d-lg-none"></i>Beranda
@@ -163,22 +309,22 @@ const TechUI = {
               </li>
               <li class="nav-item">
                 <a class="nav-link nav-link-tech ${activePage === 'catalog' ? 'active fw-bold' : ''}" href="${root}pages/customer/products.html">
-                  <i class="bi bi-grid me-1 d-lg-none"></i>Katalog Aksesoris
+                  <i class="bi bi-grid me-1 d-lg-none"></i>Katalog
                 </a>
               </li>
               <li class="nav-item">
                 <a class="nav-link nav-link-tech ${activePage === 'supplier-info' ? 'active fw-bold' : ''}" href="${root}register.html?role=supplier">
-                  <i class="bi bi-truck me-1 d-lg-none"></i>Kemitraan Supplier
+                  <i class="bi bi-truck me-1 d-lg-none"></i>Supplier
                 </a>
               </li>
             </ul>
 
-            <div class="d-flex align-items-center gap-3">
-              <!-- Cart Icon with Bounce Micro-Interaction -->
-              <a href="${root}pages/customer/cart.html" class="cart-nav-btn text-decoration-none" title="Keranjang Belanja">
+            <div class="d-flex align-items-center justify-content-between justify-content-lg-end gap-2 pt-2 pt-lg-0 border-top border-lg-0">
+              <!-- Desktop Cart Icon -->
+              <a href="${root}pages/customer/cart.html" class="cart-nav-btn text-decoration-none d-none d-lg-flex" title="Keranjang Belanja">
                 <i class="bi bi-bag-check fs-5 text-midnight"></i>
                 <span id="navCartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger ${cartCount > 0 ? '' : 'd-none'}">
-                  ${cartCount}
+                  ${cartCount > 99 ? '99+' : cartCount}
                 </span>
               </a>
 
@@ -187,8 +333,23 @@ const TechUI = {
             </div>
           </div>
         </div>
+
+        <!-- Mobile & Tablet Search Bar Strip -->
+        <div class="mobile-search-bar-wrap d-lg-none w-100">
+          <div class="container">
+            <form class="navbar-search-form" onsubmit="TechUI.handleNavbarSearch(event, 'mobileNavSearchInput')" role="search">
+              <input type="search" class="form-control" id="mobileNavSearchInput" value="${currentQuery}" placeholder="Cari keyboard, mouse, headset, SSD..." aria-label="Cari produk aksesoris">
+              <button type="submit" class="navbar-search-btn" aria-label="Cari">
+                <i class="bi bi-search"></i>
+              </button>
+            </form>
+          </div>
+        </div>
       </nav>
     `;
+
+    // Render Mobile Bottom Navigation Bar automatically on storefront pages
+    this.renderMobileBottomNav(activePage);
   },
 
   /**

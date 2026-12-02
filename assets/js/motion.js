@@ -213,12 +213,14 @@ const TechMotion = {
    * 5. CART BADGE BOUNCE MICRO-INTERACTION
    */
   triggerCartBounce() {
-    const badge = document.getElementById('navCartBadge');
-    if (badge) {
-      badge.classList.remove('cart-bounce');
-      void badge.offsetWidth; // Trigger reflow
-      badge.classList.add('cart-bounce');
-    }
+    ['navCartBadge', 'navCartBadgeMobile', 'mobileCartBadge'].forEach(id => {
+      const badge = document.getElementById(id);
+      if (badge) {
+        badge.classList.remove('cart-bounce');
+        void badge.offsetWidth; // Trigger reflow
+        badge.classList.add('cart-bounce');
+      }
+    });
   },
 
   /**
