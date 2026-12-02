@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202B3C"/>
+      <stop offset="100%" stop-color="#151D29"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A4D66"/>
+      <stop offset="100%" stop-color="#252B33"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#52749A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGrad)"/>
+  <!-- Mouse Pad circle -->
+  <circle cx="200" cy="140" r="100" fill="#17212F" stroke="#252B33" stroke-width="4"/>
+  <!-- Mouse Body Shape -->
+  <path d="M165 80 C150 110 145 150 150 185 C155 210 175 225 200 225 C225 225 245 210 250 185 C255 150 250 110 235 80 C225 65 210 60 200 60 C190 60 175 65 165 80 Z" fill="url(#bodyGrad)" stroke="#52749A" stroke-width="2"/>
+  <!-- Left/Right Click Separator -->
+  <line x1="200" y1="65" x2="200" y2="120" stroke="#202B3C" stroke-width="2"/>
+  <!-- Scroll Wheel -->
+  <rect x="194" y="80" width="12" height="28" rx="6" fill="#0F172A" stroke="url(#accentGrad)" stroke-width="2"/>
+  <!-- Side Grips -->
+  <path d="M152 140 C150 160 152 180 156 195" stroke="#52749A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M248 140 C250 160 248 180 244 195" stroke="#52749A" stroke-width="3" stroke-linecap="round"/>
+  <!-- DPI Button -->
+  <rect x="196" y="118" width="8" height="12" rx="3" fill="#38BDF8"/>
+  <!-- RGB Logo Glow -->
+  <circle cx="200" cy="180" r="10" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.85"/>
+  <text x="200" y="260" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#E9EDF2" letter-spacing="1">WIRELESS GAMING MOUSE</text>
+  <text x="200" y="278" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="500" fill="#77808C">TechStore Ultra Precision</text>
+</svg>

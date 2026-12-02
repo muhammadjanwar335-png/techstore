@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202B3C"/>
+      <stop offset="100%" stop-color="#151D29"/>
+    </linearGradient>
+    <linearGradient id="ramRgb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="33%" stop-color="#38BDF8"/>
+      <stop offset="66%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGrad)"/>
+  <!-- RAM Heatsink -->
+  <polygon points="60,90 340,90 340,180 60,180" fill="#252B33" stroke="#52749A" stroke-width="2"/>
+  <!-- Top RGB Lightbar -->
+  <rect x="60" y="80" width="280" height="15" rx="6" fill="url(#ramRgb)"/>
+  <!-- Heatsink Geometric Armor Cuts -->
+  <polygon points="80,110 130,110 150,150 100,150" fill="#17212F"/>
+  <polygon points="160,110 210,110 230,150 180,150" fill="#17212F"/>
+  <polygon points="240,110 290,110 310,150 260,150" fill="#17212F"/>
+  <!-- Text Label -->
+  <text x="200" y="145" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800" fill="#ffffff" letter-spacing="2">DDR5 32GB (2x16GB)</text>
+  <text x="200" y="165" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" fill="#38BDF8" letter-spacing="1">6000MHz CL30 RGB</text>
+  <!-- Gold Pins (Connector) -->
+  <g fill="#F59E0B">
+    <rect x="70" y="180" width="4" height="15"/><rect x="80" y="180" width="4" height="15"/><rect x="90" y="180" width="4" height="15"/><rect x="100" y="180" width="4" height="15"/><rect x="110" y="180" width="4" height="15"/><rect x="120" y="180" width="4" height="15"/><rect x="130" y="180" width="4" height="15"/><rect x="140" y="180" width="4" height="15"/><rect x="150" y="180" width="4" height="15"/><rect x="160" y="180" width="4" height="15"/><rect x="170" y="180" width="4" height="15"/>
+    <rect x="210" y="180" width="4" height="15"/><rect x="220" y="180" width="4" height="15"/><rect x="230" y="180" width="4" height="15"/><rect x="240" y="180" width="4" height="15"/><rect x="250" y="180" width="4" height="15"/><rect x="260" y="180" width="4" height="15"/><rect x="270" y="180" width="4" height="15"/><rect x="280" y="180" width="4" height="15"/><rect x="290" y="180" width="4" height="15"/><rect x="300" y="180" width="4" height="15"/><rect x="310" y="180" width="4" height="15"/><rect x="320" y="180" width="4" height="15"/>
+  </g>
+  <text x="200" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#E9EDF2" letter-spacing="1">GAMING RAM OVERCLOCK</text>
+  <text x="200" y="272" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="500" fill="#77808C">High Performance Dual Channel</text>
+</svg>

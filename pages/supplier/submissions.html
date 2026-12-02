@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Penawaran Barang & Status – TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="bg-softwhite text-charcoal">
+
+  <div class="d-flex" style="min-height: 100vh;">
+    <!-- Desktop Sidebar -->
+    <div id="sidebarContainer" class="d-none d-lg-block" style="width: 260px; flex-shrink: 0;"></div>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-start p-0" tabindex="-1" id="mobileSidebar" style="width: 260px;">
+      <div class="offcanvas-header bg-navy text-white p-3">
+        <h5 class="offcanvas-title fw-bold">TECHSTORE</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileSidebarBody"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow-1 d-flex flex-column" style="overflow-x: hidden;">
+      <div id="topbarContainer"></div>
+
+      <main class="p-4 flex-grow-1">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+              <h5 class="fw-bold text-midnight mb-1 font-heading">Daftar Penawaran Barang Aksesoris</h5>
+              <p class="text-secondary small mb-0">Pantau proses evaluasi, tanggapi negosiasi harga dari Admin, dan lacak status pencairan.</p>
+            </div>
+            <div>
+              <a href="create-submission.html" class="btn btn-teal text-white btn-sm px-3 shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i> Ajukan Penawaran Baru
+              </a>
+            </div>
+          </div>
+
+          <!-- Filter Status Tabs -->
+          <ul class="nav nav-pills mb-3 gap-1 bg-light p-1 rounded-3 small flex-wrap" id="statusFilterNav">
+            <li class="nav-item">
+              <button class="nav-link active py-1 px-3 fw-semibold" onclick="filterStatus('ALL', this)">Semua</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold" onclick="filterStatus('Menunggu Review', this)">Menunggu Review</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold" onclick="filterStatus('Sedang Ditinjau', this)">Sedang Ditinjau</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-primary" onclick="filterStatus('Negosiasi', this)">
+                <i class="bi bi-chat-dots-fill me-1"></i>Negosiasi
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-success" onclick="filterStatus('Disetujui', this)">Disetujui</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-danger" onclick="filterStatus('Ditolak', this)">Ditolak</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold" onclick="filterStatus('Barang Diterima', this)">Barang Diterima</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold" onclick="filterStatus('Sudah Dibayar', this)">Sudah Dibayar</button>
+            </li>
+          </ul>
+
+          <!-- Submissions Table -->
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>No. Pengajuan</th>
+                  <th>Tanggal</th>
+                  <th>Produk Aksesoris</th>
+                  <th>Kategori</th>
+                  <th>Kuantitas</th>
+                  <th>Harga Ditawarkan</th>
+                  <th>Harga Akhir</th>
+                  <th>Total Nilai</th>
+                  <th>Status</th>
+                  <th class="text-end">Aksi / Respons</th>
+                </tr>
+              </thead>
+              <tbody id="submissionsTbody">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptySubmissionsMessage" class="text-center py-5 d-none">
+            <i class="bi bi-inbox text-secondary display-5 mb-2"></i>
+            <h6 class="fw-bold text-navy">Tidak Ada Penawaran pada Status Ini</h6>
+            <p class="text-secondary small">Klik tombol Ajukan Penawaran Baru untuk mengirimkan stok aksesoris Anda.</p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="py-3 bg-white border-top text-center text-secondary small px-4">
+        &copy; 2026 TechStore – Computer & Laptop Accessories. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Detail & Action Modal -->
+  <div class="modal fade" id="submissionActionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-navy text-white">
+          <h6 class="modal-title fw-bold" id="modalSubTitle">Detail Penawaran</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="modalSubBody">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+
+  <script>
+    let activeSupplier = null;
+    let submissions = [];
+    let currentFilter = 'ALL';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      activeSupplier = TechAuth.requireAuth(['supplier']);
+      if (!activeSupplier) return;
+
+      TechUI.renderSupplierSidebar('submissions');
+      TechUI.renderTopbar('Daftar Penawaran & Status Pengadaan');
+
+      // Sync mobile offcanvas
+      const desktopSidebar = document.getElementById('sidebarContainer');
+      const mobileBody = document.getElementById('mobileSidebarBody');
+      if (desktopSidebar && mobileBody) {
+        mobileBody.innerHTML = desktopSidebar.innerHTML;
+      }
+
+      // Check query parameter ?id=... to auto-open modal
+      const urlParams = new URLSearchParams(window.location.search);
+      const subId = urlParams.get('id');
+
+      loadSubmissions();
+
+      if (subId) {
+        setTimeout(() => openSubmissionModal(subId), 300);
+      }
+    });
+
+    function loadSubmissions() {
+      submissions = TechStorage.getSupplierSubmissions().filter(s => s.supplierId === activeSupplier.id);
+      renderTable();
+    }
+
+    function filterStatus(status, btnEl) {
+      currentFilter = status;
+      const navButtons = document.querySelectorAll('#statusFilterNav .nav-link');
+      navButtons.forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderTable();
+    }
+
+    function renderTable() {
+      let filtered = submissions;
+      if (currentFilter !== 'ALL') {
+        filtered = submissions.filter(s => s.status === currentFilter);
+      }
+
+      const tbody = document.getElementById('submissionsTbody');
+      const emptyMsg = document.getElementById('emptySubmissionsMessage');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyMsg.classList.remove('d-none');
+        return;
+      }
+
+      emptyMsg.classList.add('d-none');
+      // Sort newest first
+      filtered.sort((a, b) => new Date(b.date || b.createdAt) - new Date(a.date || a.createdAt));
+
+      tbody.innerHTML = filtered.map(s => {
+        const cat = TechStorage.getCategoryById(s.categoryId) || { name: 'Aksesoris' };
+        const unitFinal = s.finalPrice || s.offeredPrice;
+        const totalVal = unitFinal * s.qty;
+        const isNegosiasi = s.status === 'Negosiasi';
+
+        return `
+          <tr class="${isNegosiasi ? 'table-warning' : ''}">
+            <td class="fw-bold text-navy">${s.id}</td>
+            <td>${TechUI.formatDate(s.date || s.createdAt)}</td>
+            <td>
+              <div class="fw-semibold text-navy">${s.productName}</div>
+              <small class="text-secondary">${s.brand || 'Original'}</small>
+            </td>
+            <td><span class="badge bg-light text-navy border">${cat.name}</span></td>
+            <td>${s.qty} unit</td>
+            <td>${TechStorage.formatRupiah(s.offeredPrice)}</td>
+            <td class="fw-bold ${s.finalPrice && s.finalPrice !== s.offeredPrice ? 'text-primary' : ''}">
+              ${TechStorage.formatRupiah(unitFinal)}
+            </td>
+            <td class="fw-bold text-navy">${TechStorage.formatRupiah(totalVal)}</td>
+            <td>${TechUI.getSupplierStatusBadge(s.status)}</td>
+            <td class="text-end">
+              <button class="btn btn-sm ${isNegosiasi ? 'btn-primary' : 'btn-outline-navy'}" onclick="openSubmissionModal('${s.id}')">
+                ${isNegosiasi ? '<i class="bi bi-chat-quote-fill me-1"></i>Tanggapi Nego' : 'Lihat Detail'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openSubmissionModal(subId) {
+      const item = submissions.find(s => s.id === subId);
+      if (!item) return;
+
+      document.getElementById('modalSubTitle').textContent = `Pengajuan #${item.id} – ${item.productName}`;
+      const body = document.getElementById('modalSubBody');
+      const cat = TechStorage.getCategoryById(item.categoryId) || { name: 'Aksesoris' };
+
+      let negotiationHtml = '';
+      if (item.status === 'Negosiasi') {
+        negotiationHtml = `
+          <div class="alert alert-warning border border-warning p-3 rounded-3 mb-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-chat-dots-fill text-primary fs-5"></i>
+              <strong class="text-navy">Tawaran Balik Negosiasi dari Admin TechStore</strong>
+            </div>
+            <div class="row g-2 mb-3 small">
+              <div class="col-6">
+                <span class="text-secondary">Harga Penawaran Anda:</span>
+                <div class="fw-bold text-navy">${TechStorage.formatRupiah(item.offeredPrice)} / unit</div>
+              </div>
+              <div class="col-6">
+                <span class="text-secondary">Tawaran Harga Admin:</span>
+                <div class="fw-bold text-primary fs-6">${TechStorage.formatRupiah(item.adminCounterPrice || item.finalPrice)} / unit</div>
+              </div>
+              <div class="col-12 mt-2">
+                <span class="text-secondary">Catatan Admin:</span>
+                <div class="p-2 bg-white rounded border fst-italic">"${item.adminNotes || 'Mohon penyesuaian harga agar dapat kami setujui seluruh kuantitasnya.'}"</div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success btn-sm flex-fill fw-semibold" onclick="respondNegotiation('${item.id}', true)">
+                <i class="bi bi-check-circle me-1"></i> Terima Harga Nego Admin
+              </button>
+              <button class="btn btn-outline-danger btn-sm flex-fill fw-semibold" onclick="respondNegotiation('${item.id}', false)">
+                <i class="bi bi-x-circle me-1"></i> Tolak Negosiasi Ini
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        ${negotiationHtml}
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4 text-center">
+            <div class="border rounded-3 p-3 bg-lightgray d-flex align-items-center justify-content-center" style="height: 180px;">
+              <img src="${TechUI.resolveImagePath(item.image)}" alt="${item.productName}" class="img-fluid" style="max-height: 140px; object-fit: contain;" onerror="TechUI.handleImageError(this)">
+            </div>
+            <div class="mt-2">
+              ${TechUI.getSupplierStatusBadge(item.status)}
+            </div>
+          </div>
+          <div class="col-md-8">
+            <h5 class="fw-bold text-navy mb-1">${item.productName}</h5>
+            <div class="text-secondary small mb-3">
+              Merek: <strong>${item.brand}</strong> &bull; Kategori: <strong>${cat.name}</strong> &bull; Garansi: <strong>${item.warranty || '1 Tahun'}</strong>
+            </div>
+
+            <table class="table table-sm table-bordered small mb-3">
+              <tr>
+                <th class="bg-lightgray text-navy" style="width: 40%;">Kuantitas Barang</th>
+                <td class="fw-bold">${item.qty} Unit</td>
+              </tr>
+              <tr>
+                <th class="bg-lightgray text-navy">Harga Satuan Penawaran</th>
+                <td>${TechStorage.formatRupiah(item.offeredPrice)}</td>
+              </tr>
+              <tr>
+                <th class="bg-lightgray text-navy">Harga Satuan Disetujui</th>
+                <td class="fw-bold text-navy">${TechStorage.formatRupiah(item.finalPrice || item.offeredPrice)}</td>
+              </tr>
+              <tr>
+                <th class="bg-lightgray text-navy">Total Nilai Pasokan</th>
+                <td class="fw-bold text-success fs-6">${TechStorage.formatRupiah((item.finalPrice || item.offeredPrice) * item.qty)}</td>
+              </tr>
+            </table>
+
+            <div class="small">
+              <span class="text-secondary fw-semibold">Spesifikasi Barang:</span>
+              <p class="text-dark mb-0 bg-lightgray p-2 rounded">${item.specs || '-'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-lightgray p-3 rounded-3 small text-secondary">
+          <div class="fw-bold text-navy mb-1">Informasi Alur Status:</div>
+          <div>Saat ini berada di status <strong>${item.status}</strong>. Jika disetujui, Anda dapat mengirimkan unit fisik ke gudang TechStore. Begitu Admin menandai <strong>Barang Diterima</strong>, stok otomatis masuk ke katalog dan menunggu pencairan dana ke rekening Anda.</div>
+        </div>
+      `;
+
+      const modal = new bootstrap.Modal(document.getElementById('submissionActionModal'));
+      modal.show();
+    }
+
+    function respondNegotiation(subId, accepted) {
+      const item = submissions.find(s => s.id === subId);
+      if (!item) return;
+
+      if (accepted) {
+        // Set final price to counter price and update to Disetujui
+        const finalPrice = item.adminCounterPrice || item.offeredPrice;
+        TechStorage.updateSupplierSubmissionStatus(subId, 'Disetujui', {
+          finalPrice: finalPrice,
+          supplierNotes: 'Supplier menyetujui harga negosiasi admin.'
+        });
+        TechUI.showToast('Negosiasi diterima! Status berubah menjadi DISETUJUI. Silakan siapkan pengiriman fisik barang.', 'success');
+      } else {
+        TechStorage.updateSupplierSubmissionStatus(subId, 'Ditolak', {
+          supplierNotes: 'Supplier menolak harga tawaran negosiasi admin.'
+        });
+        TechUI.showToast('Negosiasi ditolak.', 'info');
+      }
+
+      // Close modal & reload
+      const modalEl = document.getElementById('submissionActionModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+
+      loadSubmissions();
+    }
+  </script>
+</body>
+</html>

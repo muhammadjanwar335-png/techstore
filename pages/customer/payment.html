@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instruksi Pembayaran & Pembatalan Pesanan – TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+  <style>
+    .countdown-box {
+      background: linear-gradient(135deg, #17243A 0%, #263449 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid rgba(52, 120, 246, 0.35);
+      box-shadow: 0 10px 25px rgba(23, 36, 58, 0.2);
+    }
+    .countdown-digit {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #38bdf8;
+      text-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+    }
+    .bank-card {
+      background: #ffffff;
+      border: 1px solid #DCE6F5;
+      border-radius: 14px;
+      padding: 18px;
+      transition: all 0.25s ease;
+    }
+    .bank-card:hover {
+      border-color: #3478F6;
+      box-shadow: 0 6px 18px rgba(52, 120, 246, 0.1);
+    }
+    .item-thumbnail {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #DCE6F5;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-softwhite text-charcoal d-flex flex-column min-vh-100">
+
+  <!-- Header -->
+  <header class="py-3 bg-white border-bottom shadow-sm">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="../../index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+        <img src="../../assets/images/logo.svg" alt="TechStore Logo" height="38" onerror="this.src='https://placehold.co/180x45/17243A/FFFFFF?text=TECHSTORE'">
+      </a>
+      <a href="history.html" class="btn btn-outline-electric btn-sm px-3">
+        <i class="bi bi-clock-history me-1"></i> Riwayat Transaksi
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container py-4 py-md-5 flex-grow-1">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-7">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white" id="paymentCard">
+          <!-- Dynamic Header -->
+          <div class="p-4 text-white text-center" id="paymentHeaderBox" style="background-color: #17243A;">
+            <div class="d-inline-flex p-3 rounded-circle text-white mb-2 shadow-sm" id="headerIconWrapper" style="background-color: #3478F6;">
+              <i class="bi bi-credit-card-2-front-fill fs-3" id="headerIcon"></i>
+            </div>
+            <h4 class="fw-bold mb-1 font-heading" id="headerTitle">Menunggu Pembayaran</h4>
+            <p class="text-white-50 small mb-0">Nomor Pesanan: <strong class="text-white" id="invNumber">-</strong></p>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+
+            <!-- Real-time Countdown Alert Box -->
+            <div id="countdownArea" class="mb-4">
+              <div class="countdown-box">
+                <div class="d-flex align-items-center justify-content-center gap-2 mb-1 small text-light">
+                  <i class="bi bi-stopwatch-fill text-warning"></i> Selesaikan pembayaran dalam:
+                </div>
+                <div class="countdown-digit font-monospace" id="liveCountdownTimer">--:--:--</div>
+                <div class="small text-white-50 mt-1">
+                  Batas waktu: <span class="text-white fw-semibold" id="expiryTimestampText">-</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cancellation Alert (Shown if cancelled) -->
+            <div id="cancelledAlertBox" class="alert alert-danger rounded-3 d-none mb-4" role="alert">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-x-circle-fill fs-4 text-danger flex-shrink-0"></i>
+                <div>
+                  <h6 class="fw-bold mb-1" id="cancelTitle">Pesanan Telah Dibatalkan</h6>
+                  <p class="small mb-1" id="cancelReasonText">Pesanan dibatalkan dan stok produk telah dikembalikan otomatis.</p>
+                  <small class="text-secondary" id="cancelTimestampText"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paid Alert (Shown if paid) -->
+            <div id="paidAlertBox" class="alert alert-success rounded-3 d-none mb-4" role="alert">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill fs-4 text-success flex-shrink-0"></i>
+                <div>
+                  <h6 class="fw-bold mb-0">Pembayaran Berhasil Dikonfirmasi!</h6>
+                  <small class="text-secondary">Pesanan Anda kini sedang diproses untuk segera dikirimkan ke alamat Anda.</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Instruction Section -->
+            <div class="mb-4" id="paymentInstructionArea">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Order Items Summary Table -->
+            <div class="bg-lightgray p-3 rounded-3 mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold text-navy small mb-0">Rincian Pembelian:</h6>
+                <span class="badge bg-white text-navy border" id="itemCountBadge">0 Item</span>
+              </div>
+              <div id="paymentOrderItems" class="small mb-3">
+                <!-- Items list with real photo thumbnails -->
+              </div>
+              <div class="border-top pt-2">
+                <div class="d-flex justify-content-between text-secondary small mb-1">
+                  <span>Subtotal Produk:</span>
+                  <span id="paymentSubtotal">Rp 0</span>
+                </div>
+                <div class="d-flex justify-content-between text-secondary small mb-1">
+                  <span>Biaya Kirim (<span id="paymentCourier">JNE</span>):</span>
+                  <span id="paymentShipping">Rp 0</span>
+                </div>
+                <div class="d-flex justify-content-between text-success small mb-1 d-none" id="paymentDiscountRow">
+                  <span>Diskon Promo:</span>
+                  <span id="paymentDiscount">- Rp 0</span>
+                </div>
+                <div class="d-flex justify-content-between border-top pt-2 fw-bold text-navy">
+                  <span>Total Tagihan:</span>
+                  <span id="paymentGrandTotal" class="fs-5 text-primary">Rp 0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons Area -->
+            <div class="d-flex flex-column gap-2" id="actionButtonsArea">
+              <!-- Simulation Pay Button -->
+              <button class="btn btn-success py-2 fw-semibold shadow-sm" id="btnSimulatePay" onclick="simulatePaymentSuccess()">
+                <i class="bi bi-patch-check-fill me-1"></i> Simulasi Bayar Berhasil (Demo)
+              </button>
+
+              <!-- Shopee-like Cancel Order Button -->
+              <button class="btn btn-outline-danger py-2 fw-semibold" id="btnCancelOrder" onclick="openCancelModal()">
+                <i class="bi bi-x-circle me-1"></i> Batalkan Pesanan
+              </button>
+
+              <div class="d-flex gap-2">
+                <a href="#" id="linkA4Invoice" target="_blank" class="btn btn-outline-navy flex-fill py-2 btn-sm">
+                  <i class="bi bi-file-earmark-pdf me-1"></i> Cetak Invoice A4
+                </a>
+                <a href="#" id="linkThermalStruk" target="_blank" class="btn btn-outline-secondary flex-fill py-2 btn-sm">
+                  <i class="bi bi-receipt me-1"></i> Cetak Struk POS
+                </a>
+              </div>
+
+              <a href="history.html" class="btn btn-light py-2 text-navy mt-1">
+                <i class="bi bi-arrow-left me-1"></i> Kembali ke Riwayat Pesanan
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Konfirmasi Pembatalan Pesanan (Shopee-style) -->
+  <div class="modal fade" id="cancelOrderModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header bg-danger text-white">
+          <h6 class="modal-title fw-bold" id="cancelModalLabel">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Pembatalan Pesanan
+          </h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="alert alert-warning small mb-3">
+            <i class="bi bi-info-circle me-1"></i>
+            Pesanan yang dibatalkan tidak dapat diproses lagi dan pembayaran tidak akan ditagihkan. Stok produk akan otomatis dikembalikan ke katalog.
+          </div>
+
+          <label class="form-label fw-bold text-navy small">Pilih Alasan Pembatalan:</label>
+          <div class="d-flex flex-column gap-2 mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="cancelReason" id="reason1" value="Ingin mengubah rincian produk atau varian" checked>
+              <label class="form-check-label small" for="reason1">
+                Ingin mengubah rincian pesanan atau varian produk
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="cancelReason" id="reason2" value="Ingin mengubah alamat pengiriman / kurir">
+              <label class="form-check-label small" for="reason2">
+                Ingin mengubah alamat pengiriman atau pilihan kurir
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="cancelReason" id="reason3" value="Menemukan harga yang lebih murah">
+              <label class="form-check-label small" for="reason3">
+                Menemukan harga yang lebih terjangkau di tempat lain
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="cancelReason" id="reason4" value="Tidak jadi membeli / Berubah pikiran">
+              <label class="form-check-label small" for="reason4">
+                Tidak jadi membeli / Berubah pikiran
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="cancelReason" id="reason5" value="Lainnya">
+              <label class="form-check-label small" for="reason5">
+                Alasan lainnya
+              </label>
+            </div>
+          </div>
+
+          <div id="otherReasonContainer" class="d-none mb-3">
+            <label class="form-label small text-secondary">Tuliskan alasan spesifik Anda:</label>
+            <textarea class="form-control form-control-sm" id="otherReasonText" rows="2" placeholder="Contoh: Salah memilih metode pembayaran..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer bg-light border-top p-3">
+          <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Kembali</button>
+          <button type="button" class="btn btn-danger btn-sm px-4 fw-semibold" id="btnConfirmCancel" onclick="executeCancelOrder()">
+            <i class="bi bi-x-circle me-1"></i> Ya, Batalkan Pesanan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-3 bg-white border-top text-center text-secondary small">
+    &copy; 2026 TechStore – Computer & Laptop Accessories. All rights reserved.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+
+  <script>
+    let currentOrder = null;
+    let countdownInterval = null;
+    let cancelModalInstance = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const user = TechAuth.requireAuth(['customer']);
+      if (!user) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get('orderId');
+
+      if (!orderId) {
+        TechUI.showToast('ID Pesanan tidak ditemukan.', 'error');
+        setTimeout(() => window.location.href = 'history.html', 1500);
+        return;
+      }
+
+      // Check auto-cancel across system first
+      TechStorage.checkAndAutoCancelExpiredOrders();
+
+      loadOrder(orderId);
+
+      // Listen for "Lainnya" radio toggle
+      document.querySelectorAll('input[name="cancelReason"]').forEach(radio => {
+        radio.addEventListener('change', function () {
+          const otherBox = document.getElementById('otherReasonContainer');
+          if (this.value === 'Lainnya') {
+            otherBox.classList.remove('d-none');
+          } else {
+            otherBox.classList.add('d-none');
+          }
+        });
+      });
+    });
+
+    function loadOrder(orderId) {
+      currentOrder = TechStorage.getTransactionById(orderId);
+      if (!currentOrder) {
+        alert('Data transaksi tidak ditemukan.');
+        window.location.href = 'history.html';
+        return;
+      }
+
+      document.getElementById('invNumber').textContent = currentOrder.invoiceNumber || currentOrder.id;
+      document.getElementById('paymentGrandTotal').textContent = TechStorage.formatRupiah(currentOrder.grandTotal || currentOrder.totalAmount);
+      document.getElementById('paymentSubtotal').textContent = TechStorage.formatRupiah(currentOrder.subtotal || currentOrder.grandTotal);
+      document.getElementById('paymentShipping').textContent = TechStorage.formatRupiah(currentOrder.shippingCost || 20000);
+      document.getElementById('paymentCourier').textContent = currentOrder.courier || 'JNE Express';
+
+      if (currentOrder.discount && currentOrder.discount > 0) {
+        document.getElementById('paymentDiscountRow').classList.remove('d-none');
+        document.getElementById('paymentDiscount').textContent = `- ${TechStorage.formatRupiah(currentOrder.discount)}`;
+      }
+
+      // Links for printing
+      document.getElementById('linkA4Invoice').href = `../../invoice/index.html?orderId=${currentOrder.id}`;
+      document.getElementById('linkThermalStruk').href = `../../invoice/struk.html?orderId=${currentOrder.id}`;
+
+      // Render items with authentic photo thumbnails
+      renderOrderItems(currentOrder.items || []);
+
+      // Render status & countdown
+      renderOrderStatusView(currentOrder);
+
+      // Render payment method details
+      renderPaymentMethodDetails(currentOrder);
+    }
+
+    function renderOrderItems(items) {
+      const itemsContainer = document.getElementById('paymentOrderItems');
+      document.getElementById('itemCountBadge').textContent = `${items.reduce((s, i) => s + (i.qty || 1), 0)} Unit Produk`;
+
+      if (!items || items.length === 0) {
+        itemsContainer.innerHTML = '<div class="text-muted small">Tidak ada item tercatat.</div>';
+        return;
+      }
+
+      itemsContainer.innerHTML = items.map(item => {
+        const itemImg = item.image || '../../assets/images/products/acc-pc-mousepad-xl.jpg';
+        const itemSubtotal = item.subtotal || (item.price * item.qty);
+        return `
+          <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+            <div class="d-flex align-items-center gap-3">
+              <img src="../../${itemImg.replace(/^\.\.\/\.\.\//, '')}" alt="${item.name}" class="item-thumbnail" onerror="this.src='https://placehold.co/48x48/202B3C/FFFFFF?text=PROD'">
+              <div>
+                <div class="fw-semibold text-navy text-truncate" style="max-width: 260px;">${item.name}</div>
+                <small class="text-secondary">${item.qty} x ${TechStorage.formatRupiah(item.price)}</small>
+              </div>
+            </div>
+            <div class="fw-bold text-navy">${TechStorage.formatRupiah(itemSubtotal)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOrderStatusView(order) {
+      const isCancelled = order.status && order.status.includes('Dibatalkan');
+      const isPaid = order.paymentStatus === 'paid' || ['Pembayaran Berhasil', 'Sedang Diproses', 'Pesanan Dikirim', 'Pesanan Selesai', 'Selesai'].includes(order.status);
+      const isPending = order.status === 'Menunggu Pembayaran' || order.status === 'Pending';
+
+      const countdownArea = document.getElementById('countdownArea');
+      const cancelledAlertBox = document.getElementById('cancelledAlertBox');
+      const paidAlertBox = document.getElementById('paidAlertBox');
+      const btnSimulatePay = document.getElementById('btnSimulatePay');
+      const btnCancelOrder = document.getElementById('btnCancelOrder');
+      const headerBox = document.getElementById('paymentHeaderBox');
+      const headerTitle = document.getElementById('headerTitle');
+      const headerIconWrapper = document.getElementById('headerIconWrapper');
+      const headerIcon = document.getElementById('headerIcon');
+
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+
+      if (isCancelled) {
+        // CANCELED STATE
+        headerBox.style.backgroundColor = '#991B1B';
+        headerIconWrapper.style.backgroundColor = '#DC2626';
+        headerIcon.className = 'bi bi-x-circle-fill fs-3';
+        headerTitle.textContent = 'Pesanan Dibatalkan';
+
+        countdownArea.classList.add('d-none');
+        paidAlertBox.classList.add('d-none');
+        cancelledAlertBox.classList.remove('d-none');
+
+        document.getElementById('cancelTitle').textContent = order.status;
+        document.getElementById('cancelReasonText').textContent = order.cancelReason || 'Pesanan dibatalkan oleh pembeli. Stok barang telah dikembalikan.';
+        document.getElementById('cancelTimestampText').textContent = order.cancelledAt ? `Waktu Pembatalan: ${TechUI.formatDate(order.cancelledAt)}` : '';
+
+        btnSimulatePay.classList.add('d-none');
+        btnCancelOrder.classList.add('d-none');
+
+      } else if (isPaid) {
+        // PAID STATE
+        headerBox.style.backgroundColor = '#065F46';
+        headerIconWrapper.style.backgroundColor = '#059669';
+        headerIcon.className = 'bi bi-patch-check-fill fs-3';
+        headerTitle.textContent = order.status === 'Pesanan Selesai' || order.status === 'Selesai' ? 'Pesanan Selesai' : 'Pembayaran Berhasil';
+
+        countdownArea.classList.add('d-none');
+        cancelledAlertBox.classList.add('d-none');
+        paidAlertBox.classList.remove('d-none');
+
+        btnSimulatePay.classList.add('d-none');
+        btnCancelOrder.classList.add('d-none');
+
+      } else {
+        // PENDING PAYMENT (ACTIVE COUNTDOWN & CANCELLATION ALLOWED)
+        headerBox.style.backgroundColor = '#17243A';
+        headerIconWrapper.style.backgroundColor = '#3478F6';
+        headerIcon.className = 'bi bi-credit-card-2-front-fill fs-3';
+        headerTitle.textContent = 'Menunggu Pembayaran';
+
+        countdownArea.classList.remove('d-none');
+        cancelledAlertBox.classList.add('d-none');
+        paidAlertBox.classList.add('d-none');
+
+        btnSimulatePay.classList.remove('d-none');
+        btnCancelOrder.classList.remove('d-none');
+
+        // Start real-time countdown
+        initCountdown(order);
+      }
+    }
+
+    function initCountdown(order) {
+      if (!order.paymentExpiry) {
+        // If legacy order without expiry, set 24h default
+        const expiryTime = new Date(new Date(order.createdAt || order.date).getTime() + (24 * 3600000)).toISOString();
+        order.paymentExpiry = expiryTime;
+      }
+
+      const expiryDate = new Date(order.paymentExpiry);
+      document.getElementById('expiryTimestampText').textContent = TechUI.formatDate(order.paymentExpiry);
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = expiryDate.getTime() - now;
+
+        if (diff <= 0) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          document.getElementById('liveCountdownTimer').textContent = '00:00:00 (Waktu Habis)';
+          
+          // Trigger auto-cancel in storage
+          TechStorage.checkAndAutoCancelExpiredOrders();
+          
+          // Reload updated order state
+          loadOrder(order.id);
+          TechUI.showToast('Batas waktu pembayaran telah habis. Pesanan dibatalkan otomatis.', 'info');
+          return;
+        }
+
+        document.getElementById('liveCountdownTimer').textContent = TechUI.formatCountdown(diff);
+      }
+
+      updateTimer();
+      countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    function renderPaymentMethodDetails(order) {
+      const area = document.getElementById('paymentInstructionArea');
+      const method = order.paymentMethod || 'QRIS';
+
+      if (method.includes('QRIS')) {
+        area.innerHTML = `
+          <div class="text-center">
+            <div class="badge bg-light text-navy border mb-2 px-3 py-1 fw-semibold">Pembayaran QRIS Standar Nasional</div>
+            <div class="text-secondary small mb-3">Pindai kode QR berikut menggunakan BCA Mobile, Mandiri Livin', Gopay, OVO, ShopeePay, atau DANA:</div>
+            <div class="p-3 bg-white border rounded-4 d-inline-block shadow-sm mb-3">
+              <svg width="180" height="180" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="white" />
+                <rect x="20" y="20" width="50" height="50" fill="#202B3C" />
+                <rect x="30" y="30" width="30" height="30" fill="white" />
+                <rect x="38" y="38" width="14" height="14" fill="#202B3C" />
+                <rect x="130" y="20" width="50" height="50" fill="#202B3C" />
+                <rect x="140" y="30" width="30" height="30" fill="white" />
+                <rect x="148" y="38" width="14" height="14" fill="#202B3C" />
+                <rect x="20" y="130" width="50" height="50" fill="#202B3C" />
+                <rect x="30" y="140" width="30" height="30" fill="white" />
+                <rect x="38" y="148" width="14" height="14" fill="#202B3C" />
+                <rect x="80" y="25" width="15" height="15" fill="#52749A" />
+                <rect x="100" y="45" width="15" height="15" fill="#202B3C" />
+                <rect x="80" y="65" width="25" height="15" fill="#202B3C" />
+                <rect x="25" y="80" width="15" height="35" fill="#52749A" />
+                <rect x="50" y="90" width="20" height="20" fill="#202B3C" />
+                <rect x="90" y="90" width="25" height="25" fill="#202B3C" />
+                <rect x="130" y="85" width="20" height="15" fill="#52749A" />
+                <rect x="160" y="105" width="20" height="25" fill="#202B3C" />
+                <rect x="80" y="130" width="15" height="25" fill="#202B3C" />
+                <rect x="105" y="145" width="30" height="15" fill="#52749A" />
+                <rect x="145" y="140" width="25" height="25" fill="#202B3C" />
+              </svg>
+            </div>
+            <div class="text-muted small">Merchant: <strong>PT TECHSTORE INDONESIA</strong> (NMID: ID102026880099)</div>
+          </div>
+        `;
+      } else if (method.includes('BCA')) {
+        area.innerHTML = `
+          <div class="bank-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="badge bg-primary text-white px-2 py-1">Virtual Account BCA</span>
+              <span class="small text-secondary">a.n PT TECHSTORE INDONESIA</span>
+            </div>
+            <div class="text-secondary small mb-2">Salin nomor Virtual Account dan transfer tepat sesuai nominal tagihan:</div>
+            <div class="p-3 bg-white rounded-3 border d-flex align-items-center justify-content-between">
+              <div>
+                <small class="text-secondary d-block" style="font-size:0.75rem;">Nomor Virtual Account:</small>
+                <span class="fs-5 fw-bold text-navy font-monospace tracking-wide">88708 2026 8800</span>
+              </div>
+              <button class="btn btn-sm btn-outline-navy" onclick="copyText('8870820268800', 'Nomor Rekening BCA')">
+                <i class="bi bi-copy me-1"></i> Salin
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (method.includes('BRI')) {
+        area.innerHTML = `
+          <div class="bank-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="badge bg-info text-dark px-2 py-1">BRIVA (Bank BRI)</span>
+              <span class="small text-secondary">a.n PT TECHSTORE INDONESIA</span>
+            </div>
+            <div class="text-secondary small mb-2">Salin nomor BRIVA dan lakukan pembayaran melalui BRImo atau ATM BRI:</div>
+            <div class="p-3 bg-white rounded-3 border d-flex align-items-center justify-content-between">
+              <div>
+                <small class="text-secondary d-block" style="font-size:0.75rem;">Nomor BRIVA:</small>
+                <span class="fs-5 fw-bold text-navy font-monospace tracking-wide">0341 0100 2026 501</span>
+              </div>
+              <button class="btn btn-sm btn-outline-navy" onclick="copyText('034101002026501', 'Nomor BRIVA')">
+                <i class="bi bi-copy me-1"></i> Salin
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (method.includes('BNI')) {
+        area.innerHTML = `
+          <div class="bank-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="badge text-white px-2 py-1" style="background:#ea580c;">Virtual Account BNI</span>
+              <span class="small text-secondary">a.n PT TECHSTORE INDONESIA</span>
+            </div>
+            <div class="text-secondary small mb-2">Salin nomor Virtual Account dan bayar via BNI Mobile Banking atau ATM BNI:</div>
+            <div class="p-3 bg-white rounded-3 border d-flex align-items-center justify-content-between">
+              <div>
+                <small class="text-secondary d-block" style="font-size:0.75rem;">Nomor VA BNI:</small>
+                <span class="fs-5 fw-bold text-navy font-monospace tracking-wide">0821 2026 8800</span>
+              </div>
+              <button class="btn btn-sm btn-outline-navy" onclick="copyText('082120268800', 'Nomor Rekening BNI')">
+                <i class="bi bi-copy me-1"></i> Salin
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (method.includes('Mandiri')) {
+        area.innerHTML = `
+          <div class="bank-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="badge text-white px-2 py-1" style="background:#0284c7;">Mandiri Virtual Account (Livin')</span>
+              <span class="small text-secondary">a.n PT TECHSTORE INDONESIA</span>
+            </div>
+            <div class="text-secondary small mb-2">Salin nomor Mandiri Bill Payment dan bayar melalui Livin' by Mandiri:</div>
+            <div class="p-3 bg-white rounded-3 border d-flex align-items-center justify-content-between">
+              <div>
+                <small class="text-secondary d-block" style="font-size:0.75rem;">Nomor Mandiri VA:</small>
+                <span class="fs-5 fw-bold text-navy font-monospace tracking-wide">9000 0145 2026</span>
+              </div>
+              <button class="btn btn-sm btn-outline-navy" onclick="copyText('900001452026', 'Nomor Mandiri VA')">
+                <i class="bi bi-copy me-1"></i> Salin
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        area.innerHTML = `
+          <div class="bank-card border-warning bg-light">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-warning text-dark px-2 py-1">Cash On Delivery (COD)</span>
+              <span class="small fw-semibold text-navy">Bayar Tunai di Tempat</span>
+            </div>
+            <div class="text-secondary small">
+              Pesanan Anda telah diteruskan ke tim gudang TechStore untuk segera dipacking. Siapkan uang tunai sejumlah 
+              <strong class="text-navy">${TechStorage.formatRupiah(order.grandTotal || order.totalAmount)}</strong> saat kurir tiba di alamat Anda.
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function copyText(val, label) {
+      navigator.clipboard.writeText(val);
+      TechUI.showToast(`${label} disalin ke clipboard!`, 'success');
+    }
+
+    function openCancelModal() {
+      if (!currentOrder) return;
+      if (currentOrder.paymentStatus === 'paid' || ['Pembayaran Berhasil', 'Sedang Diproses', 'Pesanan Dikirim', 'Pesanan Selesai'].includes(currentOrder.status)) {
+        alert('Pesanan yang sudah dibayar tidak dapat dibatalkan.');
+        return;
+      }
+      if (currentOrder.status && currentOrder.status.includes('Dibatalkan')) {
+        alert('Pesanan ini sudah dibatalkan sebelumnya.');
+        return;
+      }
+
+      if (!cancelModalInstance) {
+        cancelModalInstance = new bootstrap.Modal(document.getElementById('cancelOrderModal'));
+      }
+      cancelModalInstance.show();
+    }
+
+    function executeCancelOrder() {
+      if (!currentOrder) return;
+
+      const selectedReasonRadio = document.querySelector('input[name="cancelReason"]:checked');
+      let reason = selectedReasonRadio ? selectedReasonRadio.value : 'Dibatalkan oleh pembeli';
+      if (reason === 'Lainnya') {
+        const textVal = document.getElementById('otherReasonText').value.trim();
+        if (textVal) reason = textVal;
+      }
+
+      const res = TechStorage.cancelOrder(currentOrder.id, reason, 'Pembeli');
+      if (res && res.success) {
+        if (cancelModalInstance) cancelModalInstance.hide();
+        TechUI.showToast('Pesanan berhasil dibatalkan. Stok barang telah dikembalikan.', 'info');
+        loadOrder(currentOrder.id);
+      } else {
+        alert(res ? res.message : 'Gagal membatalkan pesanan.');
+      }
+    }
+
+    function simulatePaymentSuccess() {
+      if (!currentOrder) return;
+
+      if (currentOrder.status && currentOrder.status.includes('Dibatalkan')) {
+        alert('Pesanan telah dibatalkan dan tidak dapat dibayar lagi.');
+        return;
+      }
+
+      const res = TechStorage.payTransaction(currentOrder.id, currentOrder.paymentMethod);
+      if (res && res.success) {
+        TechUI.showToast('Pembayaran berhasil dikonfirmasi! Pesanan kini SEDANG DIPROSES.', 'success');
+        loadOrder(currentOrder.id);
+      } else {
+        alert(res ? res.message : 'Pembayaran gagal.');
+      }
+    }
+  </script>
+</body>
+</html>

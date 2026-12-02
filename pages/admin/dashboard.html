@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="bg-softwhite text-charcoal">
+
+  <div class="d-flex" style="min-height: 100vh;">
+    <!-- Desktop Sidebar -->
+    <div id="sidebarContainer" class="d-none d-lg-block" style="width: 260px; flex-shrink: 0;"></div>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-start p-0" tabindex="-1" id="mobileSidebar" style="width: 260px;">
+      <div class="offcanvas-header bg-navy text-white p-3">
+        <h5 class="offcanvas-title fw-bold">TECHSTORE</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileSidebarBody"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow-1 d-flex flex-column" style="overflow-x: hidden;">
+      <div id="topbarContainer"></div>
+
+      <main class="p-4 flex-grow-1">
+        <!-- Metric Cards -->
+        <div class="row g-3 mb-4">
+          <!-- Total Sales -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card p-3 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-semibold">Total Penjualan Kotor</span>
+                <div class="stat-card-icon bg-light text-electric"><i class="bi bi-graph-up-arrow"></i></div>
+              </div>
+              <h4 class="fw-bold text-electric mb-0" id="admTotalSales">Rp 0</h4>
+              <small class="text-secondary" style="font-size:0.75rem;">Semua transaksi customer</small>
+            </div>
+          </div>
+
+          <!-- Total Purchases (Pengadaan) -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card p-3 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-semibold">Biaya Pasokan Supplier</span>
+                <div class="stat-card-icon bg-light text-danger"><i class="bi bi-truck"></i></div>
+              </div>
+              <h4 class="fw-bold text-danger mb-0" id="admTotalPurchases">Rp 0</h4>
+              <small class="text-secondary" style="font-size:0.75rem;">Pengadaan barang masuk</small>
+            </div>
+          </div>
+
+          <!-- Net Profit -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card p-3 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-semibold">Laba Kotor Bersih</span>
+                <div class="stat-card-icon bg-light text-teal"><i class="bi bi-wallet2"></i></div>
+              </div>
+              <h4 class="fw-bold text-teal mb-0" id="admNetProfit">Rp 0</h4>
+              <small class="text-secondary" style="font-size:0.75rem;">Penjualan - Pengadaan</small>
+            </div>
+          </div>
+
+          <!-- Total Products & Submissions Pending -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card p-3 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-semibold">Katalog & Nego Pending</span>
+                <div class="stat-card-icon bg-light text-warning"><i class="bi bi-inbox-fill"></i></div>
+              </div>
+              <h4 class="fw-bold text-midnight mb-0" id="admCatalogAndPending">18 / 0</h4>
+              <small class="text-secondary" style="font-size:0.75rem;"><a href="supplier-submissions.html" class="text-electric text-decoration-none fw-semibold">Cek pengadaan supplier &rarr;</a></small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Shortcut Actions -->
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3 mb-4">
+          <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+            <span class="small fw-bold text-midnight"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Aksi Cepat Admin:</span>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="products.html" class="btn btn-sm btn-electric text-white shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i> Tambah Produk Aksesoris
+              </a>
+              <a href="supplier-submissions.html" class="btn btn-sm btn-outline-midnight">
+                <i class="bi bi-box-seam me-1"></i> Review Penawaran Supplier
+              </a>
+              <a href="reports.html" class="btn btn-sm btn-outline-teal">
+                <i class="bi bi-printer me-1"></i> Laporan Keuangan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts and Breakdown -->
+        <div class="row g-4 mb-4">
+          <!-- Sales & Purchase Chart -->
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-midnight mb-0 font-heading"><i class="bi bi-bar-chart-fill text-electric me-2"></i>Tren Finansial: Penjualan vs Pengadaan</h6>
+                <span class="badge bg-light text-midnight border">Tahun Berjalan</span>
+              </div>
+              <div style="position: relative; height: 260px;">
+                <canvas id="financialChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Selling Products -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100">
+              <h6 class="fw-bold text-midnight mb-3 font-heading"><i class="bi bi-fire text-danger me-2"></i>Aksesoris Terlaris</h6>
+              <div class="d-flex flex-column gap-2" id="topProductsList">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Customer Orders Table -->
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold text-navy mb-0"><i class="bi bi-receipt text-steel me-2"></i>Transaksi Customer Terbaru</h6>
+            <a href="transactions.html" class="btn btn-outline-navy btn-sm">Kelola Seluruh Transaksi</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>No. Invoice</th>
+                  <th>Customer</th>
+                  <th>Tanggal</th>
+                  <th>Total Biaya</th>
+                  <th>Metode Bayar</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminRecentOrdersTbody">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="py-3 bg-white border-top text-center text-secondary small px-4">
+        &copy; 2026 TechStore – Computer & Laptop Accessories. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const user = TechAuth.requireAuth(['admin']);
+      if (!user) return;
+
+      TechUI.renderAdminSidebar('dashboard');
+      TechUI.renderTopbar('Dashboard Administrator');
+
+      // Sync mobile offcanvas
+      const desktopSidebar = document.getElementById('sidebarContainer');
+      const mobileBody = document.getElementById('mobileSidebarBody');
+      if (desktopSidebar && mobileBody) {
+        mobileBody.innerHTML = desktopSidebar.innerHTML;
+      }
+
+      loadDashboardData();
+    });
+
+    function loadDashboardData() {
+      const fin = TechStorage.getFinancialSummary();
+      const products = TechStorage.getProducts();
+      const submissions = TechStorage.getSupplierSubmissions();
+      const transactions = TechStorage.getTransactions();
+
+      const pendingSubs = submissions.filter(s => s.status === 'Menunggu Review' || s.status === 'Sedang Ditinjau' || s.status === 'Negosiasi').length;
+
+      document.getElementById('admTotalSales').textContent = TechStorage.formatRupiah(fin.grossSales);
+      document.getElementById('admTotalPurchases').textContent = TechStorage.formatRupiah(fin.supplierPurchases);
+      document.getElementById('admNetProfit').textContent = TechStorage.formatRupiah(fin.grossProfit);
+      document.getElementById('admCatalogAndPending').textContent = `${products.length} / ${pendingSubs} pending`;
+
+      // Render Top Products
+      const topList = document.getElementById('topProductsList');
+      if (fin.topProducts && fin.topProducts.length > 0) {
+        topList.innerHTML = fin.topProducts.slice(0, 5).map((p, idx) => `
+          <div class="d-flex align-items-center justify-content-between p-2 rounded bg-lightgray small">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-navy text-white rounded-circle" style="width:24px;height:24px;line-height:16px;">${idx + 1}</span>
+              <div class="text-truncate fw-semibold text-navy" style="max-width:170px;">${p.name}</div>
+            </div>
+            <div class="text-end">
+              <span class="badge bg-steel text-white">${p.qty} terjual</span>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        topList.innerHTML = `<div class="text-secondary small text-center py-3">Belum ada data produk terjual.</div>`;
+      }
+
+      // Render Chart.js
+      renderFinancialChart(fin);
+
+      // Render Recent Orders
+      const tbody = document.getElementById('adminRecentOrdersTbody');
+      if (transactions.length > 0) {
+        const recent = transactions.slice(-5).reverse();
+        tbody.innerHTML = recent.map(t => `
+          <tr>
+            <td class="fw-bold text-navy">${t.invoiceNumber || t.id}</td>
+            <td>${t.customerName || 'Customer'}</td>
+            <td>${TechUI.formatDate(t.date || t.createdAt)}</td>
+            <td class="fw-bold">${TechStorage.formatRupiah(t.grandTotal || t.totalAmount)}</td>
+            <td><span class="badge bg-light text-dark border">${t.paymentMethod || 'Transfer'}</span></td>
+            <td>${TechUI.getOrderStatusBadge(t.status)}</td>
+            <td>
+              <a href="transactions.html" class="btn btn-sm btn-outline-navy">Kelola</a>
+            </td>
+          </tr>
+        `).join('');
+      } else {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-secondary">Belum ada transaksi customer.</td></tr>`;
+      }
+    }
+
+    function renderFinancialChart(fin) {
+      const ctx = document.getElementById('financialChart');
+      if (!ctx) return;
+
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Bulan Ini'],
+          datasets: [
+            {
+              label: 'Penjualan Aksesoris (Rp)',
+              data: [12000000, 15500000, 18200000, 14000000, 21000000, fin.grossSales || 25000000],
+              backgroundColor: '#3478F6',
+              borderRadius: 6
+            },
+            {
+              label: 'Pengadaan Supplier (Rp)',
+              data: [8000000, 9500000, 11000000, 8500000, 13000000, fin.supplierPurchases || 16500000],
+              backgroundColor: '#17243A',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { family: 'Plus Jakarta Sans', size: 11 } }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function (val) {
+                  return 'Rp ' + (val / 1000000) + ' Jt';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

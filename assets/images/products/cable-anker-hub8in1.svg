@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#38BDF8" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#38BDF8" letter-spacing="0.5">ANKER</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">KABEL & CONNECTOR</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Solid Aluminum Multi-Port Enclosure -->
+      <rect x="110" y="95" width="180" height="75" rx="10" fill="#334155" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- Anker Logo Hint -->
+      <text x="145" y="135" font-family="sans-serif" font-size="11" font-weight="900" fill="#F8FAFC">ANKER</text>
+      <text x="145" y="147" font-family="sans-serif" font-size="7" font-weight="bold" fill="#38BDF8">PowerExpand 8-in-1</text>
+      <!-- Ports along bottom side -->
+      <rect x="195" y="115" width="18" height="8" rx="1" fill="#0284C7"/><text x="204" y="112" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#94A3B8">HDMI</text>
+      <rect x="220" y="115" width="16" height="8" rx="1" fill="#38BDF8"/><text x="228" y="112" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#94A3B8">USB-C</text>
+      <rect x="242" y="115" width="16" height="8" rx="1" fill="#38BDF8"/><text x="250" y="112" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#94A3B8">USB-A</text>
+      <rect x="264" y="115" width="14" height="4" rx="1" fill="#64748B"/><text x="271" y="112" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#94A3B8">SD</text>
+      <!-- Integrated Braided Pigtail Cable Leading Left -->
+      <path d="M110,132 C75,132 60,110 60,85 C60,65 95,65 115,65" fill="none" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+      <!-- Gold-Plated USB-C Male Head -->
+      <rect x="115" y="58" width="22" height="14" rx="3" fill="#94A3B8"/>
+      <rect x="137" y="61" width="12" height="8" rx="2" fill="#FBBF24" stroke="#D97706" stroke-width="1"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">ANKER 555 USB-C HUB 8-IN-1</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">100W Power Delivery 4K 60Hz HDMI Gigabit Dock</text>
+  </g>
+</svg>

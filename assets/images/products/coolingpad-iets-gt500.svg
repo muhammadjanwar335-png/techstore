@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#38BDF8" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#38BDF8" letter-spacing="0.5">IETS</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">COOLING PAD</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Angled Ergonomic Base Station -->
+      <polygon points="70,195 330,195 310,95 90,95" fill="#18181B" stroke="#38BDF8" stroke-width="2"/>
+      <!-- Airtight Memory Foam Seal Ring -->
+      <ellipse cx="200" cy="142" rx="80" ry="36" fill="#09090B" stroke="#38BDF8" stroke-width="2"/>
+      <ellipse cx="200" cy="142" rx="68" ry="28" fill="#1E293B"/>
+      <!-- Turbo Centrifugal Fan Blades -->
+      <circle cx="200" cy="142" r="18" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+      <path d="M200,126 Q215,134 200,142 Q185,150 200,158" stroke="#38BDF8" stroke-width="2.5" fill="none"/>
+      <path d="M184,142 Q192,157 200,142 Q208,127 216,142" stroke="#38BDF8" stroke-width="2.5" fill="none"/>
+      <!-- Stepless Speed Dial Knob at Front -->
+      <rect x="180" y="186" width="40" height="10" rx="3" fill="#334155" stroke="#38BDF8" stroke-width="1"/>
+      <circle cx="200" cy="191" r="3" fill="#38BDF8"/>
+      <!-- Airflow arrows -->
+      <path d="M200,85 L200,70 M195,75 L200,70 L205,75" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">IETS GT500 TURBO-FAN</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Industrial 5000 RPM Vacuum Sealed Laptop Cooler</text>
+  </g>
+</svg>

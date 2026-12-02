@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#EF4444" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#EF4444" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#EF4444" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#EF4444" letter-spacing="0.5">BASEUS</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">KABEL & CONNECTOR</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Coiled High-Density Nylon Braided Cable -->
+      <ellipse cx="200" cy="140" rx="90" ry="45" fill="none" stroke="#1E293B" stroke-width="10"/>
+      <ellipse cx="200" cy="140" rx="90" ry="45" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,4"/>
+      <ellipse cx="200" cy="140" rx="72" ry="34" fill="none" stroke="#1E293B" stroke-width="9"/>
+      <ellipse cx="200" cy="140" rx="72" ry="34" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,4"/>
+      <!-- Connector Head 1 (Left) with Aluminum Shell & SR Strain Relief -->
+      <g transform="translate(100, 100) rotate(-25)">
+        <rect x="0" y="0" width="35" height="16" rx="4" fill="#0F172A" stroke="#EF4444" stroke-width="1.5"/>
+        <text x="17" y="11" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="900" fill="#EF4444">100W</text>
+        <rect x="35" y="3" width="14" height="10" rx="2" fill="#CBD5E1"/>
+      </g>
+      <!-- Connector Head 2 (Right) -->
+      <g transform="translate(265, 150) rotate(15)">
+        <rect x="0" y="0" width="35" height="16" rx="4" fill="#0F172A" stroke="#EF4444" stroke-width="1.5"/>
+        <text x="17" y="11" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="900" fill="#EF4444">Baseus</text>
+        <rect x="35" y="3" width="14" height="10" rx="2" fill="#CBD5E1"/>
+      </g>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">BASEUS CAFULE 100W PD</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">E-Marker Fast Charging Braided Type-C Cable 2M</text>
+  </g>
+</svg>

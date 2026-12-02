@@ -1,0 +1,204 @@
+/* ==============================================================================
+   TECHSTORE - DASHBOARD STYLESHEET (ADMIN, CUSTOMER, & SUPPLIER)
+   Palette:
+   - Midnight Navy: #17243A
+   - Electric Blue: #3478F6
+   - Soft White:    #F5F7FA
+   - Light Blue:    #DCE6F5
+   - Charcoal:      #263449
+   - Accent Teal:   #18A999
+   ============================================================================== */
+
+.dashboard-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--soft-white);
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 260px;
+  background-color: var(--midnight-navy);
+  color: #DCE6F5;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  box-shadow: 4px 0 20px rgba(15, 23, 38, 0.12);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-right: 1px solid rgba(220, 230, 245, 0.08);
+}
+
+.sidebar-header {
+  padding: 1.25rem 1.25rem;
+  border-bottom: 1px solid rgba(220, 230, 245, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.sidebar-brand span {
+  color: var(--electric-blue);
+}
+
+.sidebar-nav, .sidebar-menu {
+  padding: 1rem 0.75rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nav-section-title, .menu-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8BA8C8;
+  padding: 0.75rem 0.75rem 0.35rem 0.75rem;
+}
+
+.nav-pills .nav-link {
+  color: #94A3B8;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  transition: all var(--trans-fast);
+  display: flex;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.nav-pills .nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.nav-pills .nav-link.active {
+  color: #ffffff !important;
+  background-color: var(--electric-blue) !important;
+  font-weight: 600;
+  box-shadow: 0 4px 14px var(--electric-blue-glow);
+}
+
+.nav-pills .nav-link i {
+  font-size: 1.1rem;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(220, 230, 245, 0.1);
+  background-color: #121C2E;
+}
+
+/* Topbar Styling */
+.dashboard-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--light-blue);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Metric / Stat Cards */
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--light-blue);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.25rem;
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--trans-normal), box-shadow var(--trans-normal), border-color var(--trans-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(23, 36, 58, 0.08);
+  border-color: #CBD5E1;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--electric-blue);
+  opacity: 0;
+  transition: opacity var(--trans-fast);
+}
+
+.stat-card:hover::after {
+  opacity: 1;
+}
+
+.stat-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transition: transform var(--trans-fast);
+}
+
+.stat-card:hover .stat-icon-box {
+  transform: scale(1.08);
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--midnight-navy);
+  line-height: 1.2;
+}
+
+/* Table Card */
+.table-card {
+  background: #ffffff;
+  border: 1px solid var(--light-blue);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.table-custom th {
+  background-color: var(--soft-white);
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--light-blue);
+  padding: 0.85rem 1rem;
+}
+
+.table-custom td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #F1F5F9;
+  vertical-align: middle;
+}
+
+.table-custom tr:hover td {
+  background-color: var(--light-blue-subtle);
+}

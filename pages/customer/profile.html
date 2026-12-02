@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Customer – TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="bg-softwhite text-charcoal">
+
+  <div class="d-flex" style="min-height: 100vh;">
+    <!-- Desktop Sidebar -->
+    <div id="sidebarContainer" class="d-none d-lg-block" style="width: 260px; flex-shrink: 0;"></div>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-start p-0" tabindex="-1" id="mobileSidebar" style="width: 260px;">
+      <div class="offcanvas-header bg-navy text-white p-3">
+        <h5 class="offcanvas-title fw-bold">TECHSTORE</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileSidebarBody"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow-1 d-flex flex-column" style="overflow-x: hidden;">
+      <div id="topbarContainer"></div>
+
+      <main class="p-4 flex-grow-1">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+              <h5 class="fw-bold text-midnight mb-3 font-heading"><i class="bi bi-person-gear text-electric me-2"></i>Pengaturan Profil Akun</h5>
+              <p class="text-secondary small mb-4">Perbarui informasi kontak dan alamat default pengiriman pesanan Anda.</p>
+
+              <div id="profileAlert" class="alert alert-success d-none py-2 small" role="alert"></div>
+
+              <form id="profileForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-midnight">Nama Lengkap</label>
+                    <input type="text" class="form-control" id="profName" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-midnight">Username (Login)</label>
+                    <input type="text" class="form-control bg-light" id="profUsername" readonly>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-midnight">Alamat Email</label>
+                    <input type="email" class="form-control bg-light" id="profEmail" readonly>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-midnight">Nomor Telepon / WhatsApp</label>
+                    <input type="tel" class="form-control" id="profPhone" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold text-midnight">Alamat Utama Pengiriman</label>
+                    <textarea class="form-control" id="profAddress" rows="3"></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-midnight">Ganti Password (Opsional)</label>
+                    <input type="password" class="form-control" id="profPassword" placeholder="Biarkan kosong jika tidak ingin ganti">
+                  </div>
+                  <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-electric px-4 py-2 fw-semibold shadow-glow">
+                      <i class="bi bi-save me-1"></i> Simpan Perubahan
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="py-3 bg-white border-top text-center text-secondary small px-4">
+        &copy; 2026 TechStore – Computer & Laptop Accessories. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+
+  <script>
+    let activeUser = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      activeUser = TechAuth.requireAuth(['customer']);
+      if (!activeUser) return;
+
+      TechUI.renderCustomerSidebar('profile');
+      TechUI.renderTopbar('Profil Saya');
+
+      // Sync mobile offcanvas
+      const desktopSidebar = document.getElementById('sidebarContainer');
+      const mobileBody = document.getElementById('mobileSidebarBody');
+      if (desktopSidebar && mobileBody) {
+        mobileBody.innerHTML = desktopSidebar.innerHTML;
+      }
+
+      // Populate form
+      document.getElementById('profName').value = activeUser.name || '';
+      document.getElementById('profUsername').value = activeUser.username || '';
+      document.getElementById('profEmail').value = activeUser.email || '';
+      document.getElementById('profPhone').value = activeUser.phone || '';
+      document.getElementById('profAddress').value = activeUser.address || '';
+
+      document.getElementById('profileForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const updatedName = document.getElementById('profName').value.trim();
+        const updatedPhone = document.getElementById('profPhone').value.trim();
+        const updatedAddress = document.getElementById('profAddress').value.trim();
+        const newPassword = document.getElementById('profPassword').value.trim();
+
+        activeUser.name = updatedName;
+        activeUser.phone = updatedPhone;
+        activeUser.address = updatedAddress;
+        if (newPassword) {
+          activeUser.password = newPassword;
+        }
+
+        TechStorage.saveUser(activeUser);
+        TechStorage.setCurrentUser(activeUser);
+
+        const alertBox = document.getElementById('profileAlert');
+        alertBox.textContent = 'Profil berhasil diperbarui!';
+        alertBox.classList.remove('d-none');
+        setTimeout(() => alertBox.classList.add('d-none'), 3000);
+      });
+    });
+  </script>
+</body>
+</html>

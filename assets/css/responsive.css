@@ -1,0 +1,119 @@
+/* ==============================================================================
+   TECHSTORE - RESPONSIVE & PRINT STYLESHEET
+   Penyesuaian untuk Smartphone, Tablet, Desktop & Format Cetak Struk/Invoice
+   ============================================================================== */
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 270px;
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+    box-shadow: 10px 0 25px rgba(32, 43, 60, 0.3);
+  }
+
+  .dashboard-main {
+    margin-left: 0;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(32, 43, 60, 0.5);
+    z-index: 1025;
+    backdrop-filter: blur(2px);
+  }
+
+  .dashboard-topbar {
+    padding: 0 1rem;
+  }
+
+  .dashboard-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .stat-card {
+    padding: 1.15rem 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-tech {
+    padding: 3rem 0 2.5rem 0;
+  }
+
+  .hero-tech h1 {
+    font-size: 1.85rem;
+  }
+
+  .btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .table-custom {
+    font-size: 0.82rem;
+  }
+
+  .stat-icon-box {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+}
+
+/* ==============================================================================
+   PRINT STYLESHEET (Cetak Invoice A4 & Struk Kasir Thermal POS)
+   ============================================================================== */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .sidebar,
+  .dashboard-topbar,
+  .navbar-tech,
+  .footer-tech,
+  .no-print,
+  .btn,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  .dashboard-main {
+    margin-left: 0 !important;
+  }
+
+  .dashboard-content {
+    padding: 0 !important;
+  }
+
+  .printable-invoice {
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .printable-struk {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 auto !important;
+    padding: 5mm !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 9pt !important;
+  }
+}

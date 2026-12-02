@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#F97316" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#F97316" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#F97316" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#F97316" letter-spacing="0.5">STEELSERIES</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#F97316" fill-opacity="0.15" stroke="#F97316" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">AKSESORIS KOMPUTER</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Desk Mat Outer Canvas with RGB Border -->
+      <rect x="50" y="80" width="300" height="130" rx="8" fill="#09090B" stroke="url(#accentGrad)" stroke-width="3" filter="url(#glow)"/>
+      <rect x="52" y="82" width="296" height="126" rx="6" fill="#18181B"/>
+      <!-- Micro-Woven Cloth Texture Lines -->
+      <line x1="60" y1="95" x2="335" y2="95" stroke="#27272A" stroke-width="1"/>
+      <line x1="60" y1="125" x2="335" y2="125" stroke="#27272A" stroke-width="1"/>
+      <line x1="60" y1="155" x2="335" y2="155" stroke="#27272A" stroke-width="1"/>
+      <line x1="60" y1="185" x2="335" y2="185" stroke="#27272A" stroke-width="1"/>
+      <!-- Mini Keyboard Silhouette on Deskmat -->
+      <rect x="80" y="105" width="140" height="75" rx="4" fill="#09090B" stroke="#3F3F46" stroke-width="1"/>
+      <!-- Mini Mouse Silhouette on Deskmat -->
+      <rect x="250" y="115" width="35" height="55" rx="14" fill="#09090B" stroke="#3F3F46" stroke-width="1"/>
+      <!-- SteelSeries Emblem Bottom Right -->
+      <circle cx="320" cy="185" r="8" fill="none" stroke="#F97316" stroke-width="2"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">STEELSERIES QCK PRISM XL</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">900x400mm 2-Zone RGB Dynamic Micro-Woven Deskmat</text>
+  </g>
+</svg>

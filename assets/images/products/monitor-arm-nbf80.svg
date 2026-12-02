@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#38BDF8" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#38BDF8" letter-spacing="0.5">NORTH BAYOU</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">MONITOR</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Desk Clamp Base -->
+      <rect x="180" y="200" width="40" height="15" rx="3" fill="#334155" stroke="#38BDF8" stroke-width="1.5"/>
+      <rect x="195" y="215" width="10" height="15" fill="#64748B"/>
+      <circle cx="200" cy="226" r="6" fill="#94A3B8"/>
+      <!-- Lower Articulated Arm -->
+      <line x1="200" y1="200" x2="160" y2="140" stroke="#1E293B" stroke-width="12" stroke-linecap="round"/>
+      <line x1="200" y1="200" x2="160" y2="140" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="200" cy="200" r="8" fill="#475569" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- Gas Spring Upper Arm Cylinder -->
+      <line x1="160" y1="140" x2="230" y2="95" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+      <line x1="160" y1="140" x2="230" y2="95" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="160" cy="140" r="7" fill="#475569" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- VESA Head Bracket -->
+      <circle cx="230" cy="95" r="7" fill="#475569" stroke="#38BDF8" stroke-width="1.5"/>
+      <rect x="230" y="70" width="30" height="50" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- VESA Screws -->
+      <circle cx="236" cy="76" r="2" fill="#38BDF8"/><circle cx="254" cy="76" r="2" fill="#38BDF8"/><circle cx="236" cy="114" r="2" fill="#38BDF8"/><circle cx="254" cy="114" r="2" fill="#38BDF8"/>
+      <!-- Monitor Outline Hint -->
+      <rect x="250" y="55" width="65" height="90" rx="4" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4,4"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">NORTH BAYOU NB-F80 ARM</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Gas Spring Articulated Monitor Desk Mount 17-30"</text>
+  </g>
+</svg>

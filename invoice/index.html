@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Pembelian – TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+
+  <style>
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .invoice-card {
+      max-width: 820px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    @media print {
+      body {
+        background: transparent !important;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .invoice-card {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Control Bar -->
+  <div class="no-print py-3 bg-white border-bottom shadow-sm sticky-top mb-4">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <a href="../index.html" class="btn btn-outline-electric btn-sm">
+          <i class="bi bi-house me-1"></i> Ke Beranda
+        </a>
+        <a href="javascript:history.back()" class="btn btn-light btn-sm text-secondary">
+          <i class="bi bi-arrow-left me-1"></i> Kembali
+        </a>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="#" id="linkStrukPos" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-receipt me-1"></i> Lihat Struk Thermal
+        </a>
+        <button class="btn btn-electric btn-sm px-4 fw-bold shadow-sm" onclick="window.print()">
+          <i class="bi bi-printer-fill me-1"></i> Cetak Invoice A4
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 Invoice Container -->
+  <div class="container">
+    <div class="invoice-card" id="invoiceArea">
+      <!-- Invoice Header -->
+      <div class="d-flex justify-content-between align-items-start pb-4 border-bottom">
+        <div>
+          <img src="../assets/images/logo.svg" alt="TechStore Logo" height="42" onerror="this.src='https://placehold.co/180x45/202B3C/FFFFFF?text=TECHSTORE'" class="mb-2">
+          <div class="text-secondary small">
+            <div>Gedung TechStore Hub, Jl. Teknologi Digital No. 88</div>
+            <div>Jakarta Selatan, DKI Jakarta 12560</div>
+            <div>Telepon: (021) 555-8900 &bull; Email: invoice@techstore.com</div>
+          </div>
+        </div>
+        <div class="text-end">
+          <h3 class="fw-bold text-navy mb-1 tracking-wide">INVOICE</h3>
+          <div class="fs-6 fw-bold text-navy mb-1" id="invCode">-</div>
+          <div class="badge bg-success px-3 py-1" id="invStatusBadge">LUNAS</div>
+        </div>
+      </div>
+
+      <!-- Customer & Order Meta -->
+      <div class="row g-4 py-4 border-bottom small">
+        <div class="col-6">
+          <span class="text-secondary text-uppercase fw-semibold" style="font-size:0.75rem;">Ditagihkan Kepada:</span>
+          <div class="fw-bold text-navy fs-6 mt-1" id="invCustomerName">-</div>
+          <div class="text-secondary" id="invCustomerPhone">-</div>
+          <div class="text-secondary mt-1" id="invCustomerAddress">-</div>
+        </div>
+        <div class="col-6 text-end">
+          <div class="mb-1">
+            <span class="text-secondary">Tanggal Terbit:</span>
+            <strong class="text-navy ms-1" id="invDate">-</strong>
+          </div>
+          <div class="mb-1">
+            <span class="text-secondary">Metode Pembayaran:</span>
+            <strong class="text-navy ms-1" id="invPaymentMethod">-</strong>
+          </div>
+          <div>
+            <span class="text-secondary">Kurir Pengiriman:</span>
+            <strong class="text-navy ms-1" id="invCourier">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items Table -->
+      <div class="py-4">
+        <table class="table table-bordered mb-0 small">
+          <thead class="bg-lightgray">
+            <tr>
+              <th style="width: 40px;" class="text-center">No</th>
+              <th>Deskripsi Aksesoris Komputer</th>
+              <th class="text-end" style="width: 130px;">Harga Satuan</th>
+              <th class="text-center" style="width: 60px;">Qty</th>
+              <th class="text-end" style="width: 140px;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="invItemsTbody">
+            <!-- Injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Totals & Signatures -->
+      <div class="row g-4 pt-2">
+        <div class="col-7">
+          <div class="bg-lightgray p-3 rounded-3 small text-secondary">
+            <div class="fw-bold text-navy mb-1">Catatan & Garansi:</div>
+            <div>Seluruh aksesoris komputer dilindungi garansi distributor resmi 1-2 tahun. Simpan cetakan invoice ini sebagai bukti klaim garansi di service center resmi.</div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mt-4">
+            <div class="border p-2 rounded bg-white" style="width:70px; height:70px;">
+              <svg width="100%" height="100%" viewBox="0 0 100 100">
+                <rect width="100" height="100" fill="white" />
+                <rect x="10" y="10" width="30" height="30" fill="#202B3C" />
+                <rect x="60" y="10" width="30" height="30" fill="#202B3C" />
+                <rect x="10" y="60" width="30" height="30" fill="#202B3C" />
+                <rect x="45" y="45" width="20" height="20" fill="#52749A" />
+              </svg>
+            </div>
+            <div class="small text-secondary">
+              <div class="fw-bold text-navy">Dokumen Resmi Terverifikasi</div>
+              <div style="font-size:0.75rem;">Sistem Informasi TechStore &bull; Client Offline</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-5">
+          <table class="table table-sm table-borderless small mb-0">
+            <tr>
+              <td class="text-secondary">Subtotal Produk:</td>
+              <td class="text-end fw-semibold text-navy" id="invSubtotal">Rp 0</td>
+            </tr>
+            <tr>
+              <td class="text-secondary">Biaya Kirim:</td>
+              <td class="text-end fw-semibold text-navy" id="invShipping">Rp 0</td>
+            </tr>
+            <tr id="invDiscountRow" class="d-none">
+              <td class="text-success">Diskon Kupon:</td>
+              <td class="text-end fw-semibold text-success" id="invDiscount">- Rp 0</td>
+            </tr>
+            <tr class="border-top">
+              <td class="fw-bold text-navy fs-6 pt-2">Total Tagihan:</td>
+              <td class="text-end fw-bold text-navy fs-6 pt-2" id="invGrandTotal">Rp 0</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get('orderId');
+
+      let order = null;
+      if (orderId) {
+        order = TechStorage.getTransactionById(orderId);
+      }
+      if (!order) {
+        // Fallback to latest transaction
+        const transactions = TechStorage.getTransactions();
+        if (transactions.length > 0) order = transactions[transactions.length - 1];
+      }
+
+      if (!order) {
+        alert('Tidak ada transaksi untuk dicetak.');
+        window.location.href = '../index.html';
+        return;
+      }
+
+      // Link to thermal slip
+      document.getElementById('linkStrukPos').href = `struk.html?orderId=${order.id}`;
+
+      // Populate meta
+      document.getElementById('invCode').textContent = order.invoiceNumber || order.id;
+      document.getElementById('invDate').textContent = TechUI.formatDate(order.date || order.createdAt);
+      document.getElementById('invCustomerName').textContent = order.customerName || 'Customer TechStore';
+      document.getElementById('invCustomerPhone').textContent = order.customerPhone || '-';
+      document.getElementById('invCustomerAddress').textContent = order.shippingAddress || 'Alamat Customer';
+      document.getElementById('invPaymentMethod').textContent = order.paymentMethod || 'QRIS';
+      document.getElementById('invCourier').textContent = order.courier || 'JNE Express';
+
+      const statusBadge = document.getElementById('invStatusBadge');
+      const st = order.status || 'LUNAS';
+      statusBadge.textContent = st.toUpperCase();
+      if (st === 'Pending' || st === 'Menunggu Pembayaran') {
+        statusBadge.className = 'badge bg-warning text-dark px-3 py-1';
+      } else if (st.includes('Dibatalkan')) {
+        statusBadge.className = 'badge bg-danger px-3 py-1';
+      } else if (st === 'Pesanan Dikirim' || st === 'Dikirim') {
+        statusBadge.className = 'badge bg-primary px-3 py-1';
+      } else if (st === 'Sedang Diproses' || st === 'Diproses') {
+        statusBadge.className = 'badge bg-info text-dark px-3 py-1';
+      } else {
+        statusBadge.className = 'badge bg-success px-3 py-1';
+      }
+
+      // Items table
+      const tbody = document.getElementById('invItemsTbody');
+      const items = order.items || [];
+      tbody.innerHTML = items.map((i, idx) => `
+        <tr>
+          <td class="text-center">${idx + 1}</td>
+          <td class="fw-semibold text-navy">${i.name}</td>
+          <td class="text-end">${TechStorage.formatRupiah(i.price)}</td>
+          <td class="text-center">${i.qty}</td>
+          <td class="text-end fw-bold text-navy">${TechStorage.formatRupiah(i.subtotal || (i.price * i.qty))}</td>
+        </tr>
+      `).join('');
+
+      // Totals
+      const subtotal = order.subtotal || items.reduce((s, i) => s + (i.price * i.qty), 0);
+      const shipping = order.shippingCost || 20000;
+      const discount = order.discount || 0;
+      const grandTotal = order.grandTotal || (subtotal + shipping - discount);
+
+      document.getElementById('invSubtotal').textContent = TechStorage.formatRupiah(subtotal);
+      document.getElementById('invShipping').textContent = TechStorage.formatRupiah(shipping);
+      document.getElementById('invGrandTotal').textContent = TechStorage.formatRupiah(grandTotal);
+
+      if (discount > 0) {
+        document.getElementById('invDiscountRow').classList.remove('d-none');
+        document.getElementById('invDiscount').textContent = `- ${TechStorage.formatRupiah(discount)}`;
+      }
+    });
+  </script>
+</body>
+</html>

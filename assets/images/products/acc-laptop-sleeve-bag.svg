@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6B21A8"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#A855F7" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#A855F7" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#A855F7" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#A855F7" letter-spacing="0.5">TOMTOC</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#A855F7" fill-opacity="0.15" stroke="#A855F7" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">AKSESORIS LAPTOP</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Quilted Fabric Laptop Sleeve -->
+      <rect x="70" y="80" width="260" height="140" rx="14" fill="#1E293B" stroke="#A855F7" stroke-width="1.5"/>
+      <!-- Diagonal Water-Repellent Fabric Texture -->
+      <g stroke="#334155" stroke-width="1">
+        <line x1="85" y1="95" x2="315" y2="95"/>
+        <line x1="85" y1="115" x2="315" y2="115"/>
+        <line x1="85" y1="135" x2="315" y2="135"/>
+        <line x1="85" y1="155" x2="315" y2="155"/>
+        <line x1="85" y1="175" x2="315" y2="175"/>
+        <line x1="85" y1="195" x2="315" y2="195"/>
+      </g>
+      <!-- YKK Top Zipper Line -->
+      <line x1="90" y1="88" x2="310" y2="88" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3,1"/>
+      <circle cx="95" cy="88" r="4" fill="#A855F7"/>
+      <!-- CornerArmor Reinforced Rubber Bumpers (All 4 Corners) -->
+      <path d="M70,95 C70,80 80,70 95,70" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M330,95 C330,80 320,70 305,70" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70,205 C70,220 80,230 95,230" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M330,205 C330,220 320,230 305,230" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round"/>
+      <!-- Leather Brand Tag -->
+      <rect x="160" y="130" width="80" height="24" rx="4" fill="#0F172A" stroke="#A855F7" stroke-width="1"/>
+      <text x="200" y="146" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="900" fill="#F8FAFC">tomtoc</text>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">TOMTOC DEFENDER SLEEVE</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Military-Grade CornerArmor 13-14" Laptop Pouch</text>
+  </g>
+</svg>

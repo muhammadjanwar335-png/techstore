@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#38BDF8" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#38BDF8" letter-spacing="0.5">LOGITECH</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">MOUSE</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Ergonomic Sculpted Body with Thumb Rest -->
+      <path d="M140,165 C130,175 120,185 125,200 C130,212 155,215 190,215 C240,215 270,195 270,155 C270,105 240,65 195,65 C160,65 145,95 140,130 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- Main Upper Body Shell -->
+      <path d="M150,135 C150,90 170,72 195,72 C225,72 255,100 255,150 C255,190 230,205 190,205 C165,205 150,185 150,135 Z" fill="#334155"/>
+      <!-- MagSpeed Metal Scroll Wheel -->
+      <rect x="190" y="76" width="14" height="32" rx="4" fill="#94A3B8" stroke="#F1F5F9" stroke-width="1"/>
+      <line x1="192" y1="84" x2="202" y2="84" stroke="#475569" stroke-width="1.5"/>
+      <line x1="192" y1="92" x2="202" y2="92" stroke="#475569" stroke-width="1.5"/>
+      <line x1="192" y1="100" x2="202" y2="100" stroke="#475569" stroke-width="1.5"/>
+      <!-- Click Separation Slit -->
+      <line x1="197" y1="110" x2="197" y2="145" stroke="#0F172A" stroke-width="2"/>
+      <!-- Thumb Side Scroll Wheel -->
+      <rect x="135" y="142" width="7" height="22" rx="2" fill="#94A3B8"/>
+      <!-- Dual Side Buttons -->
+      <rect x="145" y="132" width="12" height="6" rx="2" fill="#64748B"/>
+      <rect x="145" y="141" width="12" height="6" rx="2" fill="#64748B"/>
+      <!-- Gesture Button Marking on Thumb Wing -->
+      <line x1="130" y1="185" x2="142" y2="185" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">LOGITECH MX MASTER 3S</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Performance Wireless Ergonomic Mouse 8000 DPI</text>
+  </g>
+</svg>

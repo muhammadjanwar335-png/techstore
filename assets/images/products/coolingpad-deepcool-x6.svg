@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#06B6D4" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#06B6D4" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#06B6D4" letter-spacing="0.5">DEEPCOOL</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#06B6D4" fill-opacity="0.15" stroke="#06B6D4" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">COOLING PAD</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Hexagonal Mesh Top Pad Frame -->
+      <polygon points="75,185 325,185 305,85 95,85" fill="#1E293B" stroke="#06B6D4" stroke-width="1.5"/>
+      <!-- 4 Visible Blue LED Fans -->
+      <!-- Top Left Fan -->
+      <circle cx="150" cy="115" r="22" fill="#0F172A" stroke="#06B6D4" stroke-width="1.5"/>
+      <circle cx="150" cy="115" r="7" fill="#06B6D4"/>
+      <!-- Top Right Fan -->
+      <circle cx="250" cy="115" r="22" fill="#0F172A" stroke="#06B6D4" stroke-width="1.5"/>
+      <circle cx="250" cy="115" r="7" fill="#06B6D4"/>
+      <!-- Bottom Left Fan -->
+      <circle cx="140" cy="155" r="18" fill="#0F172A" stroke="#06B6D4" stroke-width="1.5"/>
+      <circle cx="140" cy="155" r="6" fill="#06B6D4"/>
+      <!-- Bottom Right Fan -->
+      <circle cx="260" cy="155" r="18" fill="#0F172A" stroke="#06B6D4" stroke-width="1.5"/>
+      <circle cx="260" cy="155" r="6" fill="#06B6D4"/>
+      <!-- Dual USB Ports at Side -->
+      <rect x="76" y="125" width="5" height="14" fill="#06B6D4"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">DEEPCOOL MULTI CORE X6</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Quad Fan Multi-Directional Airflow Cooling Pad</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#22C55E" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#22C55E" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#22C55E" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#22C55E" letter-spacing="0.5">RAZER</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#22C55E" fill-opacity="0.15" stroke="#22C55E" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">AKSESORIS KOMPUTER</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Base with Chroma Underglow Ring -->
+      <ellipse cx="200" cy="195" rx="65" ry="16" fill="#18181B" stroke="#22C55E" stroke-width="2" filter="url(#glow)"/>
+      <ellipse cx="200" cy="195" rx="55" ry="12" fill="#27272A"/>
+      <!-- Dual USB Hub Ports on Front Base -->
+      <rect x="180" y="190" width="14" height="6" rx="1" fill="#22C55E"/>
+      <rect x="206" y="190" width="14" height="6" rx="1" fill="#22C55E"/>
+      <!-- Sturdy Vertical Aluminum Tower Mast -->
+      <rect x="194" y="70" width="12" height="125" rx="3" fill="#09090B" stroke="#22C55E" stroke-width="1"/>
+      <!-- Headphone Cradle Resting Bar Top -->
+      <path d="M165,70 C180,62 220,62 235,70" fill="none" stroke="#27272A" stroke-width="12" stroke-linecap="round"/>
+      <path d="M165,70 C180,62 220,62 235,70" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/>
+      <!-- Headphone silhouette hint -->
+      <ellipse cx="200" cy="115" rx="36" ry="42" fill="none" stroke="#22C55E" stroke-width="1" stroke-dasharray="4,4"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">RAZER BASE STATION V2</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Chroma RGB Headphone Stand with USB 3.1 Hub</text>
+  </g>
+</svg>

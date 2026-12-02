@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202B3C"/>
+      <stop offset="100%" stop-color="#151D29"/>
+    </linearGradient>
+    <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52749A"/>
+      <stop offset="100%" stop-color="#252B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGrad)"/>
+  <!-- Multi-port Hub Body -->
+  <rect x="130" y="70" width="140" height="130" rx="14" fill="url(#hubGrad)" stroke="#8BA8C8" stroke-width="2"/>
+  <!-- Ports -->
+  <!-- Port 1: HDMI -->
+  <rect x="145" y="85" width="30" height="14" rx="2" fill="#0F172A" stroke="#52749A" stroke-width="1"/>
+  <text x="185" y="96" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" fill="#E9EDF2">4K HDMI</text>
+  <!-- Port 2: USB-C PD 100W -->
+  <rect x="145" y="110" width="30" height="10" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+  <text x="185" y="119" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" fill="#38BDF8">PD 100W</text>
+  <!-- Port 3: USB 3.0 -->
+  <rect x="145" y="130" width="30" height="12" rx="2" fill="#0284C7"/>
+  <text x="185" y="140" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" fill="#E9EDF2">USB 3.0</text>
+  <!-- Port 4: SD Card -->
+  <rect x="145" y="152" width="30" height="8" rx="1" fill="#0F172A"/>
+  <text x="185" y="159" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" fill="#E9EDF2">SD/TF</text>
+  <!-- Braided Cable coming out -->
+  <path d="M200 200 C200 230 250 230 260 215 C270 200 280 160 290 140" fill="none" stroke="#8BA8C8" stroke-width="6" stroke-linecap="round"/>
+  <!-- USB-C Plug Head -->
+  <rect x="282" y="125" width="16" height="24" rx="4" fill="#52749A" stroke="#E9EDF2" stroke-width="1.5"/>
+  <rect x="286" y="115" width="8" height="10" rx="3" fill="#CBD5E1"/>
+  <text x="200" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#E9EDF2" letter-spacing="1">USB-C HUB &amp; BRAIDED CABLE</text>
+  <text x="200" y="272" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="500" fill="#77808C">Multi-Port Docking Station 8-in-1</text>
+</svg>

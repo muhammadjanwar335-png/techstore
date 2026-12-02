@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Transaksi Penjualan – Admin TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+  <style>
+    .order-thumb-sm {
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body class="bg-softwhite text-charcoal">
+
+  <div class="d-flex" style="min-height: 100vh;">
+    <!-- Desktop Sidebar -->
+    <div id="sidebarContainer" class="d-none d-lg-block" style="width: 260px; flex-shrink: 0;"></div>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-start p-0" tabindex="-1" id="mobileSidebar" style="width: 260px;">
+      <div class="offcanvas-header bg-navy text-white p-3">
+        <h5 class="offcanvas-title fw-bold">TECHSTORE</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileSidebarBody"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow-1 d-flex flex-column" style="overflow-x: hidden;">
+      <div id="topbarContainer"></div>
+
+      <main class="p-4 flex-grow-1">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+              <h5 class="fw-bold text-midnight mb-1 font-heading"><i class="bi bi-receipt text-electric me-2"></i>Daftar Seluruh Transaksi Penjualan</h5>
+              <p class="text-secondary small mb-0">Kelola pesanan customer, atur batas waktu pembayaran otomatis, dan cetak invoice resmi.</p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-electric btn-sm shadow-sm" onclick="openSettingsModal()">
+                <i class="bi bi-clock-history me-1"></i> Batas Waktu Bayar
+              </button>
+              <a href="reports.html" class="btn btn-outline-midnight btn-sm">
+                <i class="bi bi-bar-chart-line me-1"></i> Buka Laporan Keuangan
+              </a>
+            </div>
+          </div>
+
+          <!-- Filter Status Tabs -->
+          <ul class="nav nav-pills mb-3 gap-1 bg-light p-1 rounded-3 small flex-wrap" id="txFilterNav">
+            <li class="nav-item">
+              <button class="nav-link active py-1 px-3 fw-semibold" onclick="filterTransactions('ALL', this)">Semua Transaksi</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-warning" onclick="filterTransactions('Menunggu Pembayaran', this)">
+                <i class="bi bi-stopwatch me-1"></i>Menunggu Bayar
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-info" onclick="filterTransactions('Diproses', this)">
+                <i class="bi bi-box-seam me-1"></i>Sedang Diproses
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-primary" onclick="filterTransactions('Dikirim', this)">
+                <i class="bi bi-truck me-1"></i>Dikirim
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-teal" onclick="filterTransactions('Selesai', this)">
+                <i class="bi bi-check-circle me-1"></i>Selesai
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link py-1 px-3 fw-semibold text-danger" onclick="filterTransactions('Dibatalkan', this)">
+                <i class="bi bi-x-circle me-1"></i>Dibatalkan
+              </button>
+            </li>
+          </ul>
+
+          <!-- Transactions Table -->
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>No. Invoice</th>
+                  <th>Tanggal</th>
+                  <th>Customer</th>
+                  <th>Metode Bayar</th>
+                  <th>Total Tagihan</th>
+                  <th>Status Pesanan</th>
+                  <th class="text-end">Aksi & Dokumen</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsTbody">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="py-3 bg-white border-top text-center text-secondary small px-4">
+        &copy; 2026 TechStore – Computer & Laptop Accessories. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Kelola & Update Status Transaksi -->
+  <div class="modal fade" id="txModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header bg-navy text-white">
+          <h6 class="modal-title fw-bold" id="txModalTitle">Kelola Pesanan</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="txModalBody">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Batas Waktu Pembayaran (Admin Setting) -->
+  <div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header bg-navy text-white">
+          <h6 class="modal-title fw-bold">
+            <i class="bi bi-stopwatch me-2"></i>Pengaturan Batas Waktu Pembayaran
+          </h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="alert alert-info small mb-3">
+            <i class="bi bi-info-circle me-1"></i>
+            Batas waktu ini berlaku untuk setiap pesanan baru yang dibuat customer. Jika waktu habis sebelum customer menyelesaikan pembayaran, pesanan akan <strong>otomatis dibatalkan</strong> dan stok barang dikembalikan.
+          </div>
+
+          <label class="form-label fw-bold text-navy small">Pilih Batas Waktu Pembayaran:</label>
+          <div class="d-flex flex-column gap-2 mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="timeoutOption" id="to1" value="1">
+              <label class="form-check-label small" for="to1">1 Jam (Pengujian Cepat / Flash Sale)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="timeoutOption" id="to6" value="6">
+              <label class="form-check-label small" for="to6">6 Jam</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="timeoutOption" id="to12" value="12">
+              <label class="form-check-label small" for="to12">12 Jam</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="timeoutOption" id="to24" value="24" checked>
+              <label class="form-check-label small" for="to24"><strong>24 Jam</strong> (Standar E-Commerce / Shopee Default)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="timeoutOption" id="to48" value="48">
+              <label class="form-check-label small" for="to48">48 Jam (2 Hari)</label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light border-top p-3">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-navy btn-sm px-4 fw-semibold" onclick="saveSettings()">
+            <i class="bi bi-save me-1"></i> Simpan Pengaturan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+
+  <script>
+    let transactions = [];
+    let currentFilter = 'ALL';
+    let settingsModalInstance = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const user = TechAuth.requireAuth(['admin']);
+      if (!user) return;
+
+      TechUI.renderAdminSidebar('transactions');
+      TechUI.renderTopbar('Kelola Transaksi Penjualan');
+
+      // Sync mobile offcanvas
+      const desktopSidebar = document.getElementById('sidebarContainer');
+      const mobileBody = document.getElementById('mobileSidebarBody');
+      if (desktopSidebar && mobileBody) {
+        mobileBody.innerHTML = desktopSidebar.innerHTML;
+      }
+
+      loadTransactions();
+    });
+
+    function loadTransactions() {
+      // Auto cancel expired orders automatically
+      TechStorage.checkAndAutoCancelExpiredOrders();
+
+      transactions = TechStorage.getTransactions();
+      renderTable();
+    }
+
+    function filterTransactions(status, btnEl) {
+      currentFilter = status;
+      const navButtons = document.querySelectorAll('#txFilterNav .nav-link');
+      navButtons.forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderTable();
+    }
+
+    function renderTable() {
+      let filtered = transactions;
+      if (currentFilter !== 'ALL') {
+        if (currentFilter === 'Dibatalkan') {
+          filtered = transactions.filter(t => t.status && t.status.includes('Dibatalkan'));
+        } else if (currentFilter === 'Menunggu Pembayaran') {
+          filtered = transactions.filter(t => t.status === 'Menunggu Pembayaran' || t.status === 'Pending');
+        } else if (currentFilter === 'Diproses') {
+          filtered = transactions.filter(t => t.status === 'Diproses' || t.status === 'Sedang Diproses' || t.status === 'Pembayaran Berhasil');
+        } else if (currentFilter === 'Dikirim') {
+          filtered = transactions.filter(t => t.status === 'Dikirim' || t.status === 'Pesanan Dikirim');
+        } else if (currentFilter === 'Selesai') {
+          filtered = transactions.filter(t => t.status === 'Selesai' || t.status === 'Pesanan Selesai');
+        } else {
+          filtered = transactions.filter(t => t.status === currentFilter);
+        }
+      }
+
+      const tbody = document.getElementById('transactionsTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-secondary">Tidak ada transaksi pada status ini.</td></tr>`;
+        return;
+      }
+
+      filtered.sort((a, b) => new Date(b.date || b.createdAt) - new Date(a.date || a.createdAt));
+
+      tbody.innerHTML = filtered.map(t => {
+        const isUnpaid = t.status === 'Menunggu Pembayaran' || t.status === 'Pending';
+        let expiryIndicator = '';
+        if (isUnpaid && t.paymentExpiry) {
+          const diff = new Date(t.paymentExpiry).getTime() - Date.now();
+          if (diff > 0) {
+            expiryIndicator = `<div class="small text-warning fw-semibold mt-1"><i class="bi bi-clock me-1"></i>Sisa: ${TechUI.formatCountdown(diff)}</div>`;
+          } else {
+            expiryIndicator = `<div class="small text-danger fw-semibold mt-1"><i class="bi bi-clock me-1"></i>Waktu Habis</div>`;
+          }
+        }
+
+        return `
+          <tr>
+            <td class="fw-bold text-navy">
+              <a href="javascript:void(0)" onclick="openTxModal('${t.id}')" class="text-decoration-none text-navy">
+                ${t.invoiceNumber || t.id}
+              </a>
+            </td>
+            <td>${TechUI.formatDate(t.date || t.createdAt)}</td>
+            <td>
+              <div class="fw-semibold text-navy">${t.customerName || 'Customer'}</div>
+              <small class="text-secondary">${t.customerPhone || '-'}</small>
+            </td>
+            <td><span class="badge bg-light text-navy border">${t.paymentMethod || 'QRIS'}</span></td>
+            <td class="fw-bold text-navy">${TechStorage.formatRupiah(t.grandTotal || t.totalAmount)}</td>
+            <td>
+              <div>${TechUI.getOrderStatusBadge(t.status)}</div>
+              ${expiryIndicator}
+            </td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-primary" onclick="openTxModal('${t.id}')" title="Kelola Pesanan">
+                  <i class="bi bi-pencil-square me-1"></i> Kelola
+                </button>
+                <a href="../../invoice/index.html?orderId=${t.id}" target="_blank" class="btn btn-outline-navy" title="Cetak Invoice A4">
+                  <i class="bi bi-file-earmark-pdf"></i>
+                </a>
+                <a href="../../invoice/struk.html?orderId=${t.id}" target="_blank" class="btn btn-outline-secondary" title="Cetak Struk POS">
+                  <i class="bi bi-receipt"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openTxModal(txId) {
+      const order = transactions.find(t => t.id === txId);
+      if (!order) return;
+
+      document.getElementById('txModalTitle').textContent = `Kelola ${order.invoiceNumber || order.id}`;
+      const body = document.getElementById('txModalBody');
+
+      const isCancelled = order.status && order.status.includes('Dibatalkan');
+      const isUnpaid = order.status === 'Menunggu Pembayaran' || order.status === 'Pending';
+
+      let expiryNotice = '';
+      if (isUnpaid && order.paymentExpiry) {
+        const diff = new Date(order.paymentExpiry).getTime() - Date.now();
+        expiryNotice = `
+          <div class="alert alert-warning small p-2 rounded-3 mb-3 d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-stopwatch me-1"></i>Batas Waktu: ${TechUI.formatDate(order.paymentExpiry)}</span>
+            <span class="badge bg-dark text-warning font-monospace">${diff > 0 ? TechUI.formatCountdown(diff) : 'Waktu Habis'}</span>
+          </div>
+        `;
+      }
+
+      let cancelNotice = '';
+      if (isCancelled) {
+        cancelNotice = `
+          <div class="alert alert-danger small p-2 rounded-3 mb-3">
+            <div class="fw-bold text-danger"><i class="bi bi-x-circle me-1"></i>Pesanan Dibatalkan:</div>
+            <div><strong>Status:</strong> ${order.status}</div>
+            <div><strong>Alasan:</strong> ${order.cancelReason || 'Dibatalkan oleh pembeli'}</div>
+            ${order.cancelledAt ? `<div><strong>Waktu Pembatalan:</strong> ${TechUI.formatDate(order.cancelledAt)}</div>` : ''}
+            <div class="text-success mt-1"><i class="bi bi-check-circle me-1"></i>Stok produk telah dikembalikan ke katalog.</div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        ${cancelNotice}
+        ${expiryNotice}
+
+        <div class="row g-2 mb-3 pb-3 border-bottom small">
+          <div class="col-sm-6">
+            <span class="text-secondary">Customer:</span>
+            <div class="fw-semibold text-navy">${order.customerName} (${order.customerPhone})</div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Metode Pembayaran:</span>
+            <div><span class="badge bg-light text-navy border">${order.paymentMethod || 'QRIS'}</span></div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Kurir Pengiriman:</span>
+            <div class="fw-semibold text-navy">${order.courier || 'JNE Express'}</div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Alamat Kirim:</span>
+            <div class="fw-semibold text-navy">${order.shippingAddress || 'Alamat Customer'}</div>
+          </div>
+        </div>
+
+        <h6 class="fw-bold text-navy small mb-2">Item Pembelian:</h6>
+        <div class="bg-lightgray p-2 rounded-3 mb-3 small">
+          ${(order.items || []).map(i => {
+            const img = i.image ? `../../${i.image.replace(/^\.\.\/\.\.\//, '')}` : '../../assets/images/products/acc-pc-mousepad-xl.jpg';
+            return `
+              <div class="d-flex align-items-center justify-content-between py-1 border-bottom">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="${img}" alt="${i.name}" class="order-thumb-sm" onerror="this.src='https://placehold.co/36x36/202B3C/FFFFFF?text=ACC'">
+                  <span>${i.qty}x ${i.name}</span>
+                </div>
+                <span class="fw-bold text-navy">${TechStorage.formatRupiah(i.subtotal || (i.price * i.qty))}</span>
+              </div>
+            `;
+          }).join('')}
+          <div class="d-flex justify-content-between pt-2 fw-bold text-navy">
+            <span>Total Tagihan:</span>
+            <span>${TechStorage.formatRupiah(order.grandTotal || order.totalAmount)}</span>
+          </div>
+        </div>
+
+        <div class="bg-light p-3 rounded-3 mb-3 border">
+          <label class="form-label small fw-bold text-navy">Ubah Status Pesanan:</label>
+          <select class="form-select form-select-sm" id="selectOrderStatus">
+            <option value="Menunggu Pembayaran" ${order.status === 'Menunggu Pembayaran' || order.status === 'Pending' ? 'selected' : ''}>Menunggu Pembayaran</option>
+            <option value="Pembayaran Berhasil" ${order.status === 'Pembayaran Berhasil' ? 'selected' : ''}>Pembayaran Berhasil (Lunas)</option>
+            <option value="Sedang Diproses" ${order.status === 'Sedang Diproses' || order.status === 'Diproses' ? 'selected' : ''}>Sedang Diproses (Packing)</option>
+            <option value="Pesanan Dikirim" ${order.status === 'Pesanan Dikirim' || order.status === 'Dikirim' ? 'selected' : ''}>Pesanan Dikirim (Kurir)</option>
+            <option value="Pesanan Selesai" ${order.status === 'Pesanan Selesai' || order.status === 'Selesai' ? 'selected' : ''}>Pesanan Selesai</option>
+            <option value="Dibatalkan oleh Pembeli" ${order.status === 'Dibatalkan oleh Pembeli' ? 'selected' : ''}>Dibatalkan oleh Pembeli</option>
+            <option value="Dibatalkan Otomatis – Batas Waktu Pembayaran Habis" ${order.status === 'Dibatalkan Otomatis – Batas Waktu Pembayaran Habis' ? 'selected' : ''}>Dibatalkan Otomatis – Batas Waktu Habis</option>
+          </select>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-end">
+          <a href="../../invoice/index.html?orderId=${order.id}" target="_blank" class="btn btn-outline-navy btn-sm">
+            <i class="bi bi-file-earmark-pdf me-1"></i> Invoice A4
+          </a>
+          <a href="../../invoice/struk.html?orderId=${order.id}" target="_blank" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-receipt me-1"></i> Struk Thermal
+          </a>
+          <button type="button" class="btn btn-navy btn-sm px-3 fw-semibold" onclick="saveStatusUpdate('${order.id}')">
+            <i class="bi bi-check2-circle me-1"></i> Simpan Perubahan Status
+          </button>
+        </div>
+      `;
+
+      const modal = new bootstrap.Modal(document.getElementById('txModal'));
+      modal.show();
+    }
+
+    function saveStatusUpdate(txId) {
+      const newStatus = document.getElementById('selectOrderStatus').value;
+      const order = transactions.find(t => t.id === txId);
+
+      if (newStatus.includes('Dibatalkan') && !(order.status && order.status.includes('Dibatalkan'))) {
+        // Admin cancelling an order: trigger cancelOrder to restore stock safely
+        TechStorage.cancelOrder(txId, 'Dibatalkan melalui Admin Panel', 'Admin');
+      } else if (newStatus === 'Pembayaran Berhasil') {
+        TechStorage.payTransaction(txId, order.paymentMethod);
+      } else {
+        TechStorage.updateTransactionStatus(txId, newStatus);
+      }
+
+      TechUI.showToast(`Status pesanan berhasil diubah menjadi: ${newStatus}`, 'success');
+
+      const modalEl = document.getElementById('txModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+
+      loadTransactions();
+    }
+
+    function openSettingsModal() {
+      const currentHours = TechStorage.getPaymentTimeoutHours();
+      const option = document.querySelector(`input[name="timeoutOption"][value="${currentHours}"]`);
+      if (option) option.checked = true;
+
+      if (!settingsModalInstance) {
+        settingsModalInstance = new bootstrap.Modal(document.getElementById('settingsModal'));
+      }
+      settingsModalInstance.show();
+    }
+
+    function saveSettings() {
+      const checked = document.querySelector('input[name="timeoutOption"]:checked');
+      const hours = checked ? parseInt(checked.value) : 24;
+
+      TechStorage.updateSettings({ paymentTimeoutHours: hours });
+      TechUI.showToast(`Pengaturan batas waktu berhasil disimpan: ${hours} Jam!`, 'success');
+
+      if (settingsModalInstance) settingsModalInstance.hide();
+      loadTransactions();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Produk Aksesoris – Admin TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="bg-softwhite text-charcoal">
+
+  <div class="d-flex" style="min-height: 100vh;">
+    <!-- Desktop Sidebar -->
+    <div id="sidebarContainer" class="d-none d-lg-block" style="width: 260px; flex-shrink: 0;"></div>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-start p-0" tabindex="-1" id="mobileSidebar" style="width: 260px;">
+      <div class="offcanvas-header bg-navy text-white p-3">
+        <h5 class="offcanvas-title fw-bold">TECHSTORE</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileSidebarBody"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow-1 d-flex flex-column" style="overflow-x: hidden;">
+      <div id="topbarContainer"></div>
+
+      <main class="p-4 flex-grow-1">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+              <h5 class="fw-bold text-midnight mb-1 font-heading"><i class="bi bi-box-seam text-electric me-2"></i>Katalog Produk Aksesoris Komputer & Laptop</h5>
+              <p class="text-secondary small mb-0">Kelola inventaris, harga jual, kuantitas stok, dan informasi garansi.</p>
+            </div>
+            <div>
+              <button class="btn btn-electric btn-sm px-3 shadow-sm" onclick="openAddProductModal()">
+                <i class="bi bi-plus-circle me-1"></i> Tambah Produk Baru
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="row g-2 mb-3">
+            <div class="col-md-6 col-lg-4">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="text" class="form-control" id="productSearchInput" placeholder="Cari nama atau merek produk..." oninput="filterProductTable()">
+              </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+              <select class="form-select form-select-sm" id="categoryFilterSelect" onchange="filterProductTable()">
+                <option value="ALL">Semua Kategori</option>
+                <!-- Injected by JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Table -->
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 60px;">Foto</th>
+                  <th>Kode SKU</th>
+                  <th>Nama Produk</th>
+                  <th>Kategori</th>
+                  <th>Merek</th>
+                  <th>Harga Jual</th>
+                  <th>Stok</th>
+                  <th>Garansi</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="productsTbody">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="py-3 bg-white border-top text-center text-secondary small px-4">
+        &copy; 2026 TechStore – Computer & Laptop Accessories. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-navy text-white">
+          <h6 class="modal-title fw-bold" id="productModalTitle">Tambah Produk Baru</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="productForm">
+          <div class="modal-body p-4">
+            <input type="hidden" id="prodFormId">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold text-navy">Nama Produk Aksesoris *</label>
+                <input type="text" class="form-control" id="formProdName" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold text-navy">Kategori *</label>
+                <select class="form-select" id="formProdCat" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold text-navy">Merek / Brand *</label>
+                <input type="text" class="form-control" id="formProdBrand" placeholder="misal: Logitech, Corsair, Kingston" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold text-navy">Masa Garansi *</label>
+                <input type="text" class="form-control" id="formProdWarranty" value="1 Tahun Garansi Resmi" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold text-navy">Harga Jual Customer (Rp) *</label>
+                <input type="number" class="form-control" id="formProdPrice" min="1000" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold text-navy">Kuantitas Stok Awal *</label>
+                <input type="number" class="form-control" id="formProdStock" min="0" value="10" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold text-navy">Deskripsi Produk *</label>
+                <textarea class="form-control" id="formProdDesc" rows="3" required></textarea>
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold text-navy">Foto Produk (Upload / File)</label>
+                <input type="file" class="form-control" id="formProdImageFile" accept="image/*" onchange="handleModalImageUpload(event)">
+                <div class="form-text" style="font-size:0.75rem;">Jika dikosongkan, gambar bawaan kategori akan digunakan.</div>
+              </div>
+              <div class="col-md-4 text-center">
+                <label class="form-label small fw-semibold text-secondary">Preview Gambar</label>
+                <div class="border rounded-2 p-2 bg-lightgray d-flex align-items-center justify-content-center" style="height: 80px;">
+                  <img id="formImagePreview" src="../../assets/images/products/default.svg" alt="Preview" style="max-height: 65px; object-fit: contain;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-electric btn-sm px-4 fw-semibold shadow-sm">Simpan Produk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+
+  <script>
+    let allProducts = [];
+    let modalUploadedImage = '';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const user = TechAuth.requireAuth(['admin']);
+      if (!user) return;
+
+      TechUI.renderAdminSidebar('products');
+      TechUI.renderTopbar('Kelola Produk Aksesoris');
+
+      // Sync mobile offcanvas
+      const desktopSidebar = document.getElementById('sidebarContainer');
+      const mobileBody = document.getElementById('mobileSidebarBody');
+      if (desktopSidebar && mobileBody) {
+        mobileBody.innerHTML = desktopSidebar.innerHTML;
+      }
+
+      // Populate Categories in filters and modal
+      const categories = TechStorage.getCategories();
+      const filterSelect = document.getElementById('categoryFilterSelect');
+      const modalSelect = document.getElementById('formProdCat');
+
+      categories.forEach(c => {
+        const opt = `<option value="${c.id}">${c.name}</option>`;
+        filterSelect.innerHTML += opt;
+        modalSelect.innerHTML += opt;
+      });
+
+      loadProducts();
+
+      // Form submit handler
+      document.getElementById('productForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveProductHandler();
+      });
+    });
+
+    function loadProducts() {
+      allProducts = TechStorage.getProducts();
+      filterProductTable();
+    }
+
+    function filterProductTable() {
+      const keyword = (document.getElementById('productSearchInput').value || '').trim().toLowerCase();
+      const categoryId = document.getElementById('categoryFilterSelect').value;
+
+      let filtered = allProducts;
+      if (categoryId !== 'ALL') {
+        filtered = filtered.filter(p => p.categoryId === categoryId);
+      }
+      if (keyword) {
+        filtered = filtered.filter(p => 
+          p.name.toLowerCase().includes(keyword) || 
+          (p.brand && p.brand.toLowerCase().includes(keyword)) ||
+          p.id.toLowerCase().includes(keyword)
+        );
+      }
+
+      const tbody = document.getElementById('productsTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-secondary">Tidak ada produk yang sesuai kriteria.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const cat = TechStorage.getCategoryById(p.categoryId) || { name: 'Aksesoris' };
+        const isLow = p.stock <= 5;
+        const isOut = p.stock <= 0;
+
+        return `
+          <tr>
+            <td>
+              <div class="bg-light p-1 rounded text-center border" style="width: 48px; height: 48px;">
+                <img src="${TechUI.resolveImagePath(p.image)}" alt="${p.name}" class="img-fluid h-100" style="object-fit: contain;" onerror="TechUI.handleImageError(this)">
+              </div>
+            </td>
+            <td class="fw-bold text-navy">${p.id}</td>
+            <td>
+              <div class="fw-semibold text-navy text-truncate" style="max-width: 220px;" title="${p.name}">${p.name}</div>
+            </td>
+            <td><span class="badge bg-light text-navy border">${cat.name}</span></td>
+            <td>${p.brand || 'Original'}</td>
+            <td class="fw-bold text-navy">${TechStorage.formatRupiah(p.price)}</td>
+            <td>
+              ${isOut ? '<span class="badge bg-danger">Habis</span>' : (isLow ? `<span class="badge bg-warning text-dark">${p.stock} (Menipis)</span>` : `<span class="badge bg-success">${p.stock} Unit</span>`)}
+            </td>
+            <td>${p.warranty || '1 Tahun'}</td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-primary" onclick="openEditProductModal('${p.id}')" title="Edit">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn btn-outline-danger" onclick="deleteProductHandler('${p.id}')" title="Hapus">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function handleModalImageUpload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          modalUploadedImage = ev.target.result;
+          document.getElementById('formImagePreview').src = modalUploadedImage;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function openAddProductModal() {
+      document.getElementById('productForm').reset();
+      document.getElementById('prodFormId').value = '';
+      document.getElementById('productModalTitle').textContent = 'Tambah Produk Baru';
+      modalUploadedImage = '';
+      document.getElementById('formImagePreview').src = '../../assets/images/products/default.svg';
+      const modal = new bootstrap.Modal(document.getElementById('productModal'));
+      modal.show();
+    }
+
+    function openEditProductModal(productId) {
+      const prod = allProducts.find(p => p.id === productId);
+      if (!prod) return;
+
+      document.getElementById('productModalTitle').textContent = `Edit Produk #${prod.id}`;
+      document.getElementById('prodFormId').value = prod.id;
+      document.getElementById('formProdName').value = prod.name;
+      document.getElementById('formProdCat').value = prod.categoryId;
+      document.getElementById('formProdBrand').value = prod.brand || '';
+      document.getElementById('formProdWarranty').value = prod.warranty || '1 Tahun';
+      document.getElementById('formProdPrice').value = prod.price;
+      document.getElementById('formProdStock').value = prod.stock;
+      document.getElementById('formProdDesc').value = prod.description || '';
+
+      modalUploadedImage = prod.image || '';
+      document.getElementById('formImagePreview').src = TechUI.resolveImagePath(prod.image);
+
+      const modal = new bootstrap.Modal(document.getElementById('productModal'));
+      modal.show();
+    }
+
+    function saveProductHandler() {
+      const prodId = document.getElementById('prodFormId').value;
+      const name = document.getElementById('formProdName').value.trim();
+      const categoryId = document.getElementById('formProdCat').value;
+      const brand = document.getElementById('formProdBrand').value.trim();
+      const warranty = document.getElementById('formProdWarranty').value.trim();
+      const price = parseFloat(document.getElementById('formProdPrice').value) || 0;
+      const stock = parseInt(document.getElementById('formProdStock').value) || 0;
+      const desc = document.getElementById('formProdDesc').value.trim();
+
+      // Image selection logic
+      let finalImg = modalUploadedImage;
+      if (!finalImg) {
+        const cat = TechStorage.getCategoryById(categoryId);
+        const cName = (cat ? cat.name : '').toLowerCase();
+        if (cName.includes('keyboard')) finalImg = 'assets/images/products/keyboard.svg';
+        else if (cName.includes('mouse')) finalImg = 'assets/images/products/mouse.svg';
+        else if (cName.includes('headset')) finalImg = 'assets/images/products/headset.svg';
+        else if (cName.includes('monitor')) finalImg = 'assets/images/products/monitor.svg';
+        else if (cName.includes('ssd')) finalImg = 'assets/images/products/ssd.svg';
+        else if (cName.includes('flashdisk')) finalImg = 'assets/images/products/flashdisk.svg';
+        else if (cName.includes('ram')) finalImg = 'assets/images/products/ram.svg';
+        else if (cName.includes('webcam')) finalImg = 'assets/images/products/webcam.svg';
+        else if (cName.includes('stand')) finalImg = 'assets/images/products/stand.svg';
+        else if (cName.includes('cooling')) finalImg = 'assets/images/products/coolingpad.svg';
+        else if (cName.includes('cable')) finalImg = 'assets/images/products/cable.svg';
+        else finalImg = 'assets/images/products/accessories.svg';
+      }
+
+      const productObj = {
+        id: prodId || ('PROD-' + Date.now().toString().slice(-4)),
+        name,
+        categoryId,
+        brand,
+        warranty,
+        price,
+        stock,
+        description: desc,
+        image: finalImg
+      };
+
+      TechStorage.saveProduct(productObj);
+      TechUI.showToast(`Produk ${name} berhasil disimpan!`, 'success');
+
+      // Hide modal & reload
+      const modalEl = document.getElementById('productModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+
+      loadProducts();
+    }
+
+    function deleteProductHandler(productId) {
+      const prod = allProducts.find(p => p.id === productId);
+      if (!prod) return;
+
+      if (confirm(`Apakah Anda yakin ingin menghapus produk "${prod.name}" dari katalog?`)) {
+        TechStorage.deleteProduct(productId);
+        TechUI.showToast(`Produk "${prod.name}" berhasil dihapus.`, 'info');
+        loadProducts();
+      }
+    }
+  </script>
+</body>
+</html>

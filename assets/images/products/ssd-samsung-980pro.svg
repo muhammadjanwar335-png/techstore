@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#38BDF8" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#38BDF8" letter-spacing="0.5">SAMSUNG</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">SSD</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- M.2 PCB & Grooved Metal Heatsink -->
+      <rect x="80" y="105" width="220" height="60" rx="6" fill="#111827" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- Heatsink Cooling Fins -->
+      <line x1="110" y1="112" x2="270" y2="112" stroke="#374151" stroke-width="3"/>
+      <line x1="110" y1="120" x2="270" y2="120" stroke="#374151" stroke-width="3"/>
+      <line x1="110" y1="128" x2="270" y2="128" stroke="#374151" stroke-width="3"/>
+      <line x1="110" y1="136" x2="270" y2="136" stroke="#374151" stroke-width="3"/>
+      <!-- Label Plate -->
+      <rect x="120" y="116" width="130" height="28" rx="4" fill="#1F2937" stroke="#38BDF8" stroke-width="1"/>
+      <text x="185" y="130" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="900" fill="#F9FAFB">SAMSUNG 980 PRO</text>
+      <text x="185" y="140" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="600" fill="#38BDF8">PCIe 4.0 NVMe 1TB</text>
+      <!-- Gold M.2 Connector Pins (Right Side) -->
+      <rect x="300" y="112" width="18" height="46" rx="2" fill="#FBBF24" stroke="#D97706" stroke-width="1"/>
+      <line x1="305" y1="114" x2="305" y2="156" stroke="#B45309" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <!-- Mounting Screw Notch (Left Side) -->
+      <circle cx="85" cy="135" r="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">SAMSUNG 980 PRO 1TB</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">PCIe 4.0 NVMe M.2 SSD 7000MB/s with Heatsink</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60">
+  <defs>
+    <linearGradient id="techGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202B3C" />
+      <stop offset="100%" stop-color="#52749A" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(10, 8)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="url(#techGrad)" />
+    <!-- Laptop / Chip Icon -->
+    <path d="M12 15 C12 13.5 13.5 13 15 13 L29 13 C30.5 13 32 13.5 32 15 L32 26 L12 26 Z" fill="#ffffff" opacity="0.95"/>
+    <path d="M10 27 L34 27 C35 27 36 27.8 36 29 L36 30 C36 30.5 35.5 31 35 31 L9 31 C8.5 31 8 30.5 8 30 L8 29 C8 27.8 9 27 10 27 Z" fill="#ffffff" />
+    <circle cx="22" cy="19.5" r="3" fill="#202B3C" />
+  </g>
+  <text x="64" y="32" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="800" fill="#202B3C" letter-spacing="-0.5">TECH<tspan fill="#52749A">STORE</tspan></text>
+  <text x="65" y="45" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#77808C" letter-spacing="1.5">COMPUTER &amp; LAPTOP ACCESSORIES</text>
+</svg>

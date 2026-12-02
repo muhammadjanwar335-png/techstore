@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Aksesoris Komputer & Laptop – TECHSTORE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="bg-softwhite text-charcoal d-flex flex-column min-vh-100">
+
+  <!-- Navigation Bar -->
+  <div id="navbarContainer"></div>
+
+  <!-- Catalog Hero / Filter Header -->
+  <header class="bg-white border-bottom py-4 shadow-sm">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <div class="d-inline-flex align-items-center gap-2 badge badge-electric px-3 py-1 rounded-pill mb-1">
+            <i class="bi bi-grid-fill"></i> 15 Kategori Pilihan
+          </div>
+          <h2 class="fw-bold text-navy mb-1 font-heading">Katalog Aksesoris Komputer & Laptop</h2>
+          <p class="text-secondary small mb-0">Temukan peripheral dan komponen resmi bergaransi distributor terbaik.</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-secondary"></i></span>
+            <input type="text" class="form-control border-start-0" id="searchKeyword" placeholder="Cari keyboard, mouse, headset, webcam, SSD, RAM...">
+            <button class="btn btn-electric px-4" type="button" onclick="applyFilters()">
+              <i class="bi bi-search me-1"></i> Cari
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container py-4 flex-grow-1">
+    <div class="row g-4">
+      <!-- Left Filters Sidebar -->
+      <div class="col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3 mb-4 sticky-top" style="top: 90px; z-index: 10;">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+            <h6 class="fw-bold text-navy mb-0 font-heading"><i class="bi bi-funnel-fill text-electric me-1"></i> Filter Kategori</h6>
+            <button class="btn btn-link btn-sm text-electric p-0 text-decoration-none fw-semibold" onclick="resetFilters()">Reset</button>
+          </div>
+
+          <div class="list-group list-group-flush mb-4 small" id="categoryFilterList">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <div class="pt-2 border-top">
+            <label class="form-label small fw-bold text-navy mb-1"><i class="bi bi-sort-down text-electric me-1"></i> Urutkan Hasil:</label>
+            <select class="form-select form-select-sm" id="sortSelect" onchange="applyFilters()">
+              <option value="featured">Rekomendasi Terpopuler</option>
+              <option value="price_low">Harga: Termurah ke Termahal</option>
+              <option value="price_high">Harga: Termahal ke Termurah</option>
+              <option value="name_asc">Nama: A ke Z</option>
+              <option value="stock_desc">Stok Terbanyak</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Products Grid -->
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="small text-secondary">
+            Menampilkan <strong class="text-navy" id="productResultCount">0</strong> produk aksesoris
+          </div>
+          <div id="activeCategoryBadge"></div>
+        </div>
+
+        <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-md-3" id="catalogProductsGrid">
+          <!-- Populated by JavaScript with 3D Tilt interaction -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyCatalogState" class="card border-0 shadow-sm p-5 text-center bg-white rounded-4 d-none">
+          <i class="bi bi-inbox text-secondary display-4 mb-3"></i>
+          <h5 class="fw-bold text-navy font-heading">Tidak Ada Produk yang Cocok</h5>
+          <p class="text-secondary small mb-3">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+          <div>
+            <button class="btn btn-electric btn-sm px-4" onclick="resetFilters()">Tampilkan Semua Produk</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footerContainer"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+
+  <script>
+    let selectedCategoryId = 'ALL';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      TechUI.renderNavbar('catalog');
+      TechUI.renderFooter();
+
+      // Parse Query Params (e.g. ?category=CAT-001 or ?cat=Keyboard)
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('category') || urlParams.get('cat');
+
+      renderCategories(catParam);
+
+      // Search input enter event
+      document.getElementById('searchKeyword').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') applyFilters();
+      });
+
+      applyFilters();
+    });
+
+    function renderCategories(preselect) {
+      const categories = TechStorage.getCategories();
+      const products = TechStorage.getProducts();
+      const list = document.getElementById('categoryFilterList');
+
+      if (preselect) {
+        // Find if matches id or name
+        const match = categories.find(c => c.id === preselect || c.name.toLowerCase() === decodeURIComponent(preselect).toLowerCase());
+        if (match) selectedCategoryId = match.id;
+      }
+
+      let html = `
+        <button type="button" class="list-group-item list-group-item-action border-0 px-2 py-2 rounded-2 d-flex justify-content-between align-items-center ${selectedCategoryId === 'ALL' ? 'active bg-electric text-white' : ''}" onclick="selectCategory('ALL')">
+          <span><i class="bi bi-grid-fill me-2"></i>Semua Kategori</span>
+          <span class="badge ${selectedCategoryId === 'ALL' ? 'bg-light text-navy' : 'bg-lightblue text-navy'}">${products.length}</span>
+        </button>
+      `;
+
+      categories.forEach(cat => {
+        const count = products.filter(p => p.categoryId === cat.id).length;
+        const isActive = selectedCategoryId === cat.id;
+        html += `
+          <button type="button" class="list-group-item list-group-item-action border-0 px-2 py-2 rounded-2 d-flex justify-content-between align-items-center ${isActive ? 'active bg-electric text-white' : ''}" onclick="selectCategory('${cat.id}')">
+            <span><i class="bi ${cat.icon || 'bi-box'} me-2"></i>${cat.name}</span>
+            <span class="badge ${isActive ? 'bg-light text-navy' : 'bg-lightblue text-navy'}">${count}</span>
+          </button>
+        `;
+      });
+
+      list.innerHTML = html;
+    }
+
+    function selectCategory(catId) {
+      selectedCategoryId = catId;
+      renderCategories();
+      applyFilters();
+    }
+
+    function resetFilters() {
+      selectedCategoryId = 'ALL';
+      document.getElementById('searchKeyword').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      renderCategories();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let products = TechStorage.getProducts();
+      const keyword = document.getElementById('searchKeyword').value.toLowerCase().trim();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      // Filter category
+      if (selectedCategoryId !== 'ALL') {
+        products = products.filter(p => p.categoryId === selectedCategoryId);
+      }
+
+      // Filter keyword
+      if (keyword) {
+        products = products.filter(p => 
+          p.name.toLowerCase().includes(keyword) || 
+          (p.brand && p.brand.toLowerCase().includes(keyword)) ||
+          (p.desc && p.desc.toLowerCase().includes(keyword)) ||
+          (p.description && p.description.toLowerCase().includes(keyword))
+        );
+      }
+
+      // Sort
+      if (sortBy === 'price_low') {
+        products.sort((a, b) => a.price - b.price);
+      } else if (sortBy === 'price_high') {
+        products.sort((a, b) => b.price - a.price);
+      } else if (sortBy === 'name_asc') {
+        products.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortBy === 'stock_desc') {
+        products.sort((a, b) => b.stock - a.stock);
+      }
+
+      // Update count
+      document.getElementById('productResultCount').textContent = products.length;
+
+      // Active category badge
+      const badgeContainer = document.getElementById('activeCategoryBadge');
+      if (selectedCategoryId !== 'ALL') {
+        const cat = TechStorage.getCategoryById(selectedCategoryId);
+        badgeContainer.innerHTML = `<span class="badge badge-electric px-3 py-1">${cat ? cat.name : selectedCategoryId} <i class="bi bi-x-circle ms-1" style="cursor:pointer;" onclick="selectCategory('ALL')"></i></span>`;
+      } else {
+        badgeContainer.innerHTML = '';
+      }
+
+      // Render Grid with 3D Tilt interaction
+      const grid = document.getElementById('catalogProductsGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+
+      if (products.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('d-none');
+      } else {
+        emptyState.classList.add('d-none');
+        grid.innerHTML = products.map(prod => {
+          const cat = TechStorage.getCategoryById(prod.categoryId) || {};
+          const isOutOfStock = prod.stock <= 0;
+          return `
+            <div class="col">
+              <div class="product-card">
+                <div class="img-wrapper">
+                  <img src="${TechUI.resolveImagePath(prod.image)}" alt="${prod.name}" onerror="TechUI.handleImageError(this)">
+                  <span class="category-badge">
+                    ${cat.name || 'Aksesoris'}
+                  </span>
+                  ${prod.stock > 0 && prod.stock <= 5 
+                    ? `<span class="badge bg-warning text-dark stock-badge">Sisa ${prod.stock}</span>` 
+                    : isOutOfStock 
+                    ? `<span class="badge bg-danger stock-badge">Habis</span>` 
+                    : `<span class="badge bg-white text-navy border stock-badge">Stok: ${prod.stock}</span>`}
+                </div>
+                <div class="card-body">
+                  <div class="brand-name">${prod.brand || 'Original'}</div>
+                  <h6 class="product-title" title="${prod.name}">
+                    <a href="../../product-detail.html?id=${prod.id}">${prod.name}</a>
+                  </h6>
+                  <div class="d-flex align-items-center gap-1 mb-2 small text-warning">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i>
+                    <span class="text-secondary ms-1" style="font-size:0.75rem;">(${prod.soldCount || 15} terjual)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline justify-content-between mb-3">
+                    <div class="price-tag">${TechStorage.formatRupiah(prod.price)}</div>
+                  </div>
+                  <div class="card-actions">
+                    <a href="../../product-detail.html?id=${prod.id}" class="btn btn-outline-electric btn-sm flex-fill">
+                      <i class="bi bi-eye"></i> Detail
+                    </a>
+                    <button class="btn btn-quick-add" onclick="addToCartCatalog('${prod.id}')" ${isOutOfStock ? 'disabled' : ''} title="Tambah ke Keranjang">
+                      <i class="bi bi-cart-plus"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function addToCartCatalog(productId) {
+      const res = TechStorage.addToCart(productId, 1);
+      if (res.success) {
+        TechUI.showToast('Produk berhasil ditambahkan ke keranjang!', 'success');
+        const badge = document.getElementById('navCartBadge');
+        if (badge) {
+          badge.textContent = TechStorage.getCartCount();
+          badge.classList.remove('d-none');
+        }
+      } else {
+        TechUI.showToast(res.message || 'Gagal menambahkan produk.', 'error');
+      }
+    }
+  </script>
+</body>
+</html>

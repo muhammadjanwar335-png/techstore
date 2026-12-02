@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Accent -->
+  <circle cx="200" cy="140" r="105" fill="none" stroke="#06B6D4" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="200" cy="140" r="75" fill="none" stroke="#06B6D4" stroke-opacity="0.05" stroke-dasharray="4,4" stroke-width="1"/>
+
+  <!-- Brand Badge Top Right -->
+  <g transform="translate(310, 24)">
+    <rect width="68" height="22" rx="6" fill="#1E293B" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="34" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#06B6D4" letter-spacing="0.5">LOGITECH</text>
+  </g>
+
+  <!-- Badge Top Left -->
+  <g transform="translate(24, 24)">
+    <rect width="84" height="22" rx="6" fill="#06B6D4" fill-opacity="0.15" stroke="#06B6D4" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#E2E8F0">KEYBOARD</text>
+  </g>
+
+  <!-- Product Illustration Art -->
+  <g filter="url(#shadow)">
+    
+      <!-- Ultra-thin Brushed Frame -->
+      <rect x="45" y="75" width="310" height="135" rx="8" fill="#334155" stroke="#06B6D4" stroke-width="1"/>
+      <rect x="48" y="78" width="304" height="129" rx="6" fill="#1E293B"/>
+      <!-- Media Keys Bar Top -->
+      <circle cx="70" cy="88" r="5" fill="#475569"/><circle cx="86" cy="88" r="5" fill="#475569"/><circle cx="102" cy="88" r="5" fill="#475569"/><circle cx="118" cy="88" r="5" fill="#475569"/>
+      <!-- Volume Roller Bar -->
+      <rect x="305" y="84" width="36" height="8" rx="3" fill="#94A3B8"/>
+      <!-- Low profile key layout with Cyan underglow -->
+      <line x1="55" y1="202" x2="345" y2="202" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <g fill="#0F172A" stroke="#06B6D4" stroke-width="0.75">
+        <rect x="60" y="102" width="20" height="16" rx="2" fill="#06B6D4"/><rect x="84" y="102" width="18" height="16" rx="2"/><rect x="106" y="102" width="18" height="16" rx="2"/><rect x="128" y="102" width="18" height="16" rx="2"/><rect x="150" y="102" width="18" height="16" rx="2"/><rect x="172" y="102" width="18" height="16" rx="2"/><rect x="194" y="102" width="18" height="16" rx="2"/><rect x="216" y="102" width="18" height="16" rx="2"/><rect x="238" y="102" width="18" height="16" rx="2"/><rect x="260" y="102" width="18" height="16" rx="2"/><rect x="282" y="102" width="28" height="16" rx="2"/><rect x="314" y="102" width="26" height="16" rx="2"/>
+        <rect x="60" y="122" width="26" height="16" rx="2"/><rect x="90" y="122" width="18" height="16" rx="2"/><rect x="112" y="122" width="18" height="16" rx="2"/><rect x="134" y="122" width="18" height="16" rx="2"/><rect x="156" y="122" width="18" height="16" rx="2"/><rect x="178" y="122" width="18" height="16" rx="2"/><rect x="200" y="122" width="18" height="16" rx="2"/><rect x="222" y="122" width="18" height="16" rx="2"/><rect x="244" y="122" width="18" height="16" rx="2"/><rect x="266" y="122" width="18" height="16" rx="2"/><rect x="288" y="122" width="22" height="16" rx="2"/><rect x="314" y="122" width="26" height="16" rx="2"/>
+        <rect x="60" y="142" width="30" height="16" rx="2"/><rect x="94" y="142" width="18" height="16" rx="2"/><rect x="116" y="142" width="18" height="16" rx="2"/><rect x="138" y="142" width="18" height="16" rx="2"/><rect x="160" y="142" width="18" height="16" rx="2"/><rect x="182" y="142" width="18" height="16" rx="2"/><rect x="204" y="142" width="18" height="16" rx="2"/><rect x="226" y="142" width="18" height="16" rx="2"/><rect x="248" y="142" width="18" height="16" rx="2"/><rect x="270" y="142" width="40" height="16" rx="2"/><rect x="314" y="142" width="26" height="16" rx="2"/>
+        <rect x="60" y="162" width="36" height="16" rx="2"/><rect x="100" y="162" width="18" height="16" rx="2"/><rect x="122" y="162" width="18" height="16" rx="2"/><rect x="144" y="162" width="18" height="16" rx="2"/><rect x="166" y="162" width="18" height="16" rx="2"/><rect x="188" y="162" width="18" height="16" rx="2"/><rect x="210" y="162" width="18" height="16" rx="2"/><rect x="232" y="162" width="18" height="16" rx="2"/><rect x="254" y="162" width="28" height="16" rx="2"/><rect x="286" y="162" width="24" height="16" rx="2"/><rect x="314" y="162" width="26" height="16" rx="2"/>
+        <!-- Spacebar Row -->
+        <rect x="60" y="182" width="24" height="18" rx="2"/><rect x="88" y="182" width="22" height="18" rx="2"/><rect x="114" y="182" width="22" height="18" rx="2"/><rect x="140" y="182" width="124" height="18" rx="3" fill="#334155"/><rect x="268" y="182" width="20" height="18" rx="2"/><rect x="292" y="182" width="18" height="18" rx="2"/><rect x="314" y="182" width="26" height="18" rx="2"/>
+      </g>
+    
+  </g>
+
+  <!-- Bottom Details Typography -->
+  <g transform="translate(200, 252)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">LOGITECH G915 TKL</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Low-Profile Lightspeed Wireless RGB</text>
+  </g>
+</svg>

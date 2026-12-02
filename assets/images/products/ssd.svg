@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202B3C"/>
+      <stop offset="100%" stop-color="#151D29"/>
+    </linearGradient>
+    <linearGradient id="ssdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A4D66"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGrad)"/>
+  <!-- 2.5 Inch / NVMe Enclosure SSD Body -->
+  <rect x="110" y="70" width="180" height="130" rx="10" fill="url(#ssdGrad)" stroke="#52749A" stroke-width="3"/>
+  <!-- Inner Label Box -->
+  <rect x="125" y="85" width="150" height="100" rx="6" fill="#17212F" stroke="#38BDF8" stroke-width="1.5"/>
+  <!-- NAND Flash Chip Graphic -->
+  <rect x="140" y="100" width="35" height="40" rx="3" fill="#252B33" stroke="#52749A" stroke-width="1"/>
+  <rect x="185" y="100" width="35" height="40" rx="3" fill="#252B33" stroke="#52749A" stroke-width="1"/>
+  <rect x="230" y="100" width="30" height="25" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+  <!-- Label Text -->
+  <text x="140" y="165" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" fill="#ffffff">1 TB</text>
+  <text x="140" y="177" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="600" fill="#38BDF8" letter-spacing="1">NVMe PCIe 4.0 SSD</text>
+  <text x="200" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#E9EDF2" letter-spacing="1">PORTABLE FAST SSD</text>
+  <text x="200" y="272" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="500" fill="#77808C">7000 MB/s Read &amp; Write Speed</text>
+</svg>

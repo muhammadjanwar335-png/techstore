@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202B3C"/>
+      <stop offset="100%" stop-color="#151D29"/>
+    </linearGradient>
+    <radialGradient id="fanGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="70%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#17212F"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGrad)"/>
+  <!-- Cooling Pad Base Mesh Frame -->
+  <polygon points="80,75 320,75 340,210 60,210" fill="#252B33" stroke="#52749A" stroke-width="3"/>
+  <polygon points="90,85 310,85 328,200 72,200" fill="#17212F"/>
+  <!-- Left Fan -->
+  <circle cx="150" cy="140" r="42" fill="url(#fanGrad)" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Fan Blades Left -->
+  <path d="M150 140 Q130 115 150 102 Q155 125 150 140 Z" fill="#E0F2FE"/>
+  <path d="M150 140 Q175 125 185 145 Q165 148 150 140 Z" fill="#E0F2FE"/>
+  <path d="M150 140 Q160 170 145 178 Q140 155 150 140 Z" fill="#E0F2FE"/>
+  <path d="M150 140 Q115 155 110 135 Q130 132 150 140 Z" fill="#E0F2FE"/>
+  <circle cx="150" cy="140" r="10" fill="#202B3C"/>
+  <!-- Right Fan -->
+  <circle cx="250" cy="140" r="42" fill="url(#fanGrad)" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Fan Blades Right -->
+  <path d="M250 140 Q230 115 250 102 Q255 125 250 140 Z" fill="#E0F2FE"/>
+  <path d="M250 140 Q275 125 285 145 Q265 148 250 140 Z" fill="#E0F2FE"/>
+  <path d="M250 140 Q260 170 245 178 Q240 155 250 140 Z" fill="#E0F2FE"/>
+  <path d="M250 140 Q215 155 210 135 Q230 132 250 140 Z" fill="#E0F2FE"/>
+  <circle cx="250" cy="140" r="10" fill="#202B3C"/>
+  <!-- Front Baffle Pegs -->
+  <rect x="120" y="200" width="25" height="15" rx="3" fill="#38BDF8"/>
+  <rect x="255" y="200" width="25" height="15" rx="3" fill="#38BDF8"/>
+  <text x="200" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#E9EDF2" letter-spacing="1">TURBO DUAL-FAN COOLING PAD</text>
+  <text x="200" y="272" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="500" fill="#77808C">Quiet High-RPM Silent Bearing</text>
+</svg>
